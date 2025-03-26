@@ -17,11 +17,3 @@
 - 김시우
 # 게임 소개
 *추후 작성 예정*
-# 페이지
-## API Document
-### Engine
-### Graphics
-### Editor
-## Rule
-### Coding Conventions
-- [C++](https://www.naver.com)
