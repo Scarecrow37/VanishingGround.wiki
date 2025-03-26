@@ -4,5 +4,5 @@
 - Editor
 
 ### Rule
-- Coding Conventions
+- [Coding Conventions](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Convention%5D-Home)
   - [C++](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Conventions%5D-CPP)
