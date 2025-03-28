@@ -20,7 +20,7 @@
 ### 기본
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
-|Default|-|Pascal Case|-|
+|Class|.|Pascal Case|.|
 
 ```cpp
 class MyClass
@@ -29,14 +29,86 @@ class MyClass
 }
 ```
 
-### 예외
+## Struct
+### 기본
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
-|Interface|I|Pascal Case|-|
+|Struct|.|Pascal Case|.|
 
 ```cpp
-class IMyInterface
+struct MyStruct
 {
     ...
 }
 ```
+
+### 예외
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Interface|I|Pascal Case|.|
+
+```cpp
+struct IMyInterface
+{
+    ...
+}
+```
+
+## Variable
+### 지역 변수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Local Variable|.|Camel Case|.|
+
+```cpp
+void Function()
+{
+    int myVariable;
+}
+```
+
+### 매개 변수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Parameter|.|Camel Case|.|
+
+```cpp
+void SetMemberVariable(int myParameter)
+{
+    ...
+}
+```
+
+### 비공개 멤버 변수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Private Member|_|Camel Case|.|
+
+```cpp
+class MyClass
+{
+    ...
+private:
+    int _myMember;
+}
+```
+
+### 공개 멤버 변수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Public Member|.|Pascal Case|.|
+
+```cpp
+class MyClass
+{
+public:
+    int MyMemeber;
+    ...
+}
+```
+
+```cpp
+struct MyStruct
+{
+    int StructField;
+}
