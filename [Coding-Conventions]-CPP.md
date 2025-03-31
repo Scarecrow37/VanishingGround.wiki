@@ -18,6 +18,7 @@
  추가로 필요한 Convention이 있으면 여기에 추가해주시면 됩니다.
 - 예시) 지역 변수
 - 멤버 변수 초기화 방법 (25/03/31 추가)
+- enum scope 제한 (25/03/31 추가)
 
 ***
 
@@ -515,6 +516,9 @@ private:
 - enum을 구분 용도로 사용한다면 enum class를 사용하도록 한다.
 - enum을 상수 용도로 사용한다면 namespace와 staic constant variable을 사용하는게 좋다.
 - 다만 class 내부와 같이 namespace를 선언 할 수 없다면 enum을 그대로 사용한다.
+- enum의 scope는 다음과 같이 정의한다.
+ - 해당 객체에서만 사용하는 열거형일 경우 해당 객체의 class 내의 private 한정자로 선언한다.
+ - 해당 객체 외에서 사용하게 되는 경우 'Declare.h'등의 파일을 생성하여 한 곳에 선언하여 보관한다.
 
 ```cpp
 // bad
