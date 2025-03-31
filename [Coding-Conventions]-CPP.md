@@ -19,6 +19,9 @@
 - 예시) 지역 변수
 - 멤버 변수 초기화 방법 (25/03/31 추가)
 - enum scope 제한 (25/03/31 추가)
+- 디버깅 친화 코드 (25/03/31 추가)
+- 리터럴 비교 코드 안정성 (25/03/31 추가)
+- 매직 넘버 (25/03/31 추가)
 
 ***
 
@@ -433,6 +436,34 @@ void Function(int* pointer)
 }
 ```
 
+### 길어진 if 조건
+- if의 조건이 길어질 때에는 조건마다 줄 바꿈을 할 수 있다. 
+- 다만 이때 모든 매개변수를 줄 바꿈 해야한다.
+
+```cpp
+// bad
+if (condition1 == true, condition2 == false,
+    condition3 == true, condition4 == false)
+{
+    ///
+}
+
+// good
+if (condition1 == true, condition2 == false, condition3 == true, condition4 == false)
+{
+    ///
+}
+
+// good
+if (condition1 == true,
+    condition2 == false,
+    condition3 == true,
+    condition4 == false)
+{
+    ///
+}
+```
+
 ### 길어진 매개 변수
 - 매개 변수가 길어질 때에는 매개변수마다 줄 바꿈을 할 수 있다. 
 - 다만 이때 모든 매개변수를 줄 바꿈 해야한다.
@@ -576,4 +607,74 @@ public:
 private:
     int _memberVariant;
 }
+```
+
+### 비교
+- RValue와 LValue를 비교 하는 경우 RValue를 비교 연산자 좌측에 작성하여 코드 안정성을 향상시킨다.
+- 비교할 것 이 많은 경우 비교 비용이 적은 것을 먼저 비교한다.
+- true / false와 비교 하는 경우 생략 또는 부정(!)을 하지 않는다.
+```cpp
+// good
+if (nullptr == pointer)
+{
+    ...
+}
+
+// bad
+if (condition)
+{
+    ...
+}
+
+// good
+if (condition == true)
+{
+    ...
+}
+
+// bad
+if (IsCondition1() == true, condition2 == false)
+{
+    ...
+}
+
+// good
+if (condition2 == false, IsCondition1() == true)
+{
+    ...
+}
+```
+
+### 매직 넘버
+- 매직 넘버(값의 출처를 알 수 없는 Literal)는 사용하지 않는다.
+- 다만 반드시 사용해야만 하는 경우 주석을 통해 출처 또는 이유를 남긴다.
+```cpp
+// bad
+int remain = parameter % 2;
+
+// good
+constexpr int EVEN_CHECKER = 2;
+int remain = parameter & 2;
+
+// better
+bool IsEven(int value) 
+{
+    return (value % 2) == 0;
+}
+bool isEven = IsEven(parameter);
+
+// good
+short initializeFlag = 3; // MSDN(https://msdn.microsoft.com/...)
+```
+
+### 디버깅 친화
+- 연속된 멤버 액세스 연산자를 사용하는 경우 분리하여 지역 변수에 저장한다.
+```cpp
+// bad
+int data = System->GetModule()->GetDatabase()->GetData();
+
+// good
+Module* module = System->GetModule();
+Database* database = module->GetDatabase();
+int data = database->GetData();
 ```
