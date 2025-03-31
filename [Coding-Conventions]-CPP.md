@@ -266,6 +266,51 @@ static constexpr int STATIC_CONSTANT = 10;
 #define MY_MACRO 10
 ```
 
+## 열거형
+### 지정 범위 열거형
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Enum Classs|.|Pascal Case|.|
+
+```cpp
+enum class MyEnum
+{
+    ...
+}
+```
+
+### 열거형
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Enum|.|Pascal Case|.|
+
+```cpp
+enum MyEnum
+{
+    ...
+}
+```
+
+### 열거 상수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Enum Constant Field|.|Upper Snake Case|.|
+
+```cpp
+enum class MyEnumClass
+{
+    ENUM_FIELD1,
+    ENUM_FIELD2
+}
+
+enum MyEnum
+{
+    ENUM_FIELD1,
+    ENUM_FIELD2
+}
+```
+
+
 ## 네임스페이스
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
@@ -339,10 +384,24 @@ using MyType = int;
 typedef int MyType;
 ```
 
+## 템플릿
+### 템플릿 매개 변수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Template Parameter|.|T,U,V.../Args|.|
+
+```cpp
+template<typename T, typename U, typename Args>
+void TemplateFunctions(const T& parameter, const U& anotherParameter, Args... ParameterPack)
+{
+    ...
+}
+```
+
 # 코드 스타일
 ## 간격
 ### 코드 시작
-코드 시작 간격은 띄어쓰기 4개로 한다.
+- 코드 시작 간격은 띄어쓰기 4개로 한다.
 
 ```cpp
 int Function()
@@ -353,7 +412,7 @@ int Function()
 
 ## 줄 바꿈
 ### 코드 블록 괄호
-코드 블록 괄호는 줄을 바꿔서 작성한다.
+- 코드 블록 괄호는 줄을 바꿔서 작성한다.
 
 ```cpp
 int Function()
@@ -363,7 +422,7 @@ int Function()
 ```
 
 ### 한 줄 if문
-retrun, break, continue 등 단순 명령어만 if문 (+ if else, else)을 축약해서 한 줄로 작성 할 수 있다.
+- retrun, break, continue 등 단순 명령어만 if문 (+ if else, else)을 축약해서 한 줄로 작성 할 수 있다.
 
 ```cpp
 void Function(int* pointer)
@@ -373,7 +432,8 @@ void Function(int* pointer)
 ```
 
 ### 길어진 매개 변수
-매개 변수가 길어질 때에는 매개변수마다 줄 바꿈을 할 수 있다. 다만 이때 모든 매개변수를 줄 바꿈 해야한다.
+- 매개 변수가 길어질 때에는 매개변수마다 줄 바꿈을 할 수 있다. 
+- 다만 이때 모든 매개변수를 줄 바꿈 해야한다.
 
 ```cpp
 // bad
@@ -391,15 +451,124 @@ int a = Function(parameter1,
 ```
 
 ## 작성 요령
+### Getter & Setter & Factory
+- Getter 함수는 앞에 'Get' 접두사를 **반드시** 붙인다.
+- Setter 함수는 앞에 'Set' 접두사를 **반드시** 붙인다.
+- Factory 함수(내부에서 동적 할당 후 반환)는 'Create' 접두사를 **반드시** 붙인다.
+- 위 내용을 지킬 수 없는 함수는 분리하여 작성한다.
+
+### Boolean
+- Boolean 타입의 변수는 종류를 불문하고 앞에 'is', 'was', 'can' 등 상황에 맞는 접두사를 **반드시** 붙인다.
+- Boolean 타입을 반환하는 Getter 함수는 앞에 'IS', 'Was', 'Can' 등 상황에 맞는 접두사를 **반드시** 'Get'대신 붙인다.
+
+```cpp
+class MyClass
+{
+public:
+    bool IsActive
+    {
+        return _isActive;
+    }
+private:
+    bool _isActive;
+}
+```
+
 ### 매크로
-매크로는 특별한 경우(코드 생성 등)가 아니면 작성하지 않는다.
-매크로 함수는 inline 또는 static 함수로 대체하여 사용한다.
-매크로 상수는 constexpr로 대체하여 사용한다.
+- 매크로는 특별한 경우(코드 생성 등)가 아니면 작성하지 않는다.
+- 매크로 함수는 inline 또는 static 함수로 대체하여 사용한다.
+- 매크로 상수는 constexpr로 대체하여 사용한다.
 
 ### 타입 재정의
-타입 재정의는 typedef 보다 using을 사용한다.
+- 타입 재정의는 typedef 보다 using을 사용한다.
 
 ```cpp
 typedef int MyType; // bad
 using MyType = int; // good
+```
+
+### 포인터의 구분
+- 상태가 관리되는 포인터에 대한 Getter는 반환 타입에 포인터 타입을 작성한다.
+- 상태가 관리되지 않는 포인터에 대한 Create는 매개변수에 Double Pointer 타입으로 작성한다.
+- **이때 Create 함수를 호출한 Caller는 해당 Pointer의 해제 책임이 있다.**
+
+```cpp
+class Manager
+{
+public:
+    int* GetHandle()
+    {
+        return _handle;
+    }
+
+    void CreateResource(int** handle)
+    {
+        *handle = new int();
+    }
+private:
+    int* _handle;
+}
+```
+
+### enum
+- enum을 구분 용도로 사용한다면 enum class를 사용하도록 한다.
+- enum을 상수 용도로 사용한다면 namespace와 staic constant variable을 사용하는게 좋다.
+- 다만 class 내부와 같이 namespace를 선언 할 수 없다면 enum을 그대로 사용한다.
+
+```cpp
+// bad
+enum Device
+{
+    MOUSE,
+    KEYBOARD,
+    CONTROLLER
+}
+
+// good
+enum class Device : unsigned char
+{
+    MOUSE,
+    KEYBOARD,
+    CONTROLLER
+}
+
+// good
+enum InitializeFlag : unsigned char
+{
+    FLAG1 = 1 << 0,
+    FLAG2 = 1 << 1,
+    FLAG3 = 1 << 2
+}
+
+// better
+namespace InitializeFlag
+{
+    static constexpr unsigned char FLAG1 = 1 << 0;
+    static constexpr unsigned char FLAG2 = 2 << 0;
+    static constexpr unsigned char FLAG3 = 3 << 0;
+}
+```
+
+### 초기화
+- 멤버 변수 초기화는 Member Initialize List를 사용하여 초기화 한다.
+ - 생성자에서 초기화를 하면 상황에 따라 다른 값을 사용하여 초기화를 할 수 있다.
+ - 상속 받은 클래스는 부모의 클래스의 멤버 변수를 초기화 할 수 있다.
+ - 생성자는 다른 생성자를 호출하여 초기화를 간략화 할 수 있다.
+ - 초기화 구문이 다른 곳에 혼재되어 있으면 초기화 되어 있는지에 대한 여부를 판단하기 힘들어진다.
+- 기타 변수 초기화는 Uniform Initialize를 사용하여 초기화 한다.
+
+```cpp
+class MyClass
+{
+public:
+    MyClass() : _memberVariant{0}
+    {
+    }
+
+    MyClass(int parameter) : _memberVariant{parameter}
+    {
+    }
+private:
+    int _memberVariant;
+}
 ```
