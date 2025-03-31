@@ -12,12 +12,122 @@
 ## 원활한 디버깅
  좋은 Coding Convention은 디버깅을 수월하게 진행하도록 만든다고 믿습니다. 명시적 타입 작성, 좋은 명명 규칙, 함수 Signature의 일관성은 코드를 작성하고 사용할 때 뿐만 아니라 타입에 맞는 대입, 이름에 어울리는 값, 매개변수의 전달 등 Convention과 Data를 비교하며 디버깅을 진행할 수 있습니다.
 
+***
+
+# 추가 요청
+ 추가로 필요한 Convention이 있으면 여기에 추가해주시면 됩니다.
+- 예시) 지역 변수
 
 ***
 
-# Naming
-## Class
-### 기본
+# 요약
+```cpp
+// Coding Conventions Cheat Sheet
+
+// Macro
+#define MY_MACRO(x, y) ((x) + (y)) // use inline function instead
+
+// Constant Macro
+#define CONSTANT_MACRO 10; // use constexpr instead
+
+// Namespace
+namespace MyNamespace
+{
+	// Using Declaration
+	using MyType = int;
+	typedef int MyType;
+
+	// Static Variant
+	static int static_variant;
+
+	// Static Constant Variable
+	static constexpr int STATIC_CONSTANT_VARIANT = 20;
+
+	// Static Function
+	static int StaticFunction(const int myParameter)
+	{
+                // Local Variant
+		const int localVariant = myParameter * 10;
+		return localVariant;
+	}
+
+	// Struct
+	struct MyStruct
+	{
+		// Field
+		int StructField;
+	};
+
+	// Interface
+	struct IMyInterface
+	{
+		// InterfaceFunction
+		virtual void InterfaceFunction() = 0;
+	};
+
+	// Function Object
+	struct FunctionObject
+	{
+		int operator()(const int myParameter) const
+		{
+			return myParameter;
+		}
+	};
+
+	// Class
+	class MyClass
+	{
+	public:
+		MyClass() = default;
+
+		// Member Function
+		int MemberFunction() const
+		{
+			return _myPrivateMember * 2;
+		}
+
+		// Getter
+		int GetMemberVariant() const
+		{
+			return _myPrivateMember;
+		}
+
+		// Setter
+		void SetMemberVariant(const int myParameter)
+		{
+			_myPrivateMember = myParameter;
+		}
+
+		// Get State Managed Pointer
+		int* GetStatePointer() const
+		{
+			return _statePointer;
+		}
+
+		// Create Allocated Data
+		static void CreateAllocatedData(int** pointerContainer)
+		{
+			*pointerContainer = new int;
+		}
+
+		// Public Member
+		int MyPublicMember;
+
+	private:
+		// Private Member
+		int _myPrivateMember;
+
+		// State Managed Pointer
+		int* _statePointer;
+	};
+}
+
+```
+
+
+# 명명 규칙
+## 클래스
+### 클래스
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
 |Class|.|Pascal Case|.|
@@ -29,8 +139,8 @@ class MyClass
 }
 ```
 
-## Struct
-### 기본
+## 구조체
+### 구조체
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
 |Struct|.|Pascal Case|.|
@@ -42,7 +152,7 @@ struct MyStruct
 }
 ```
 
-### 예외
+### 인터페이스
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
 |Interface|I|Pascal Case|.|
@@ -54,7 +164,22 @@ struct IMyInterface
 }
 ```
 
-## Variable
+### 함수 객체
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Function Object|.|Pascal Case|.|
+
+```cpp
+struct FunctionObject
+{
+    int operator()()
+    {
+        ...
+    }
+}
+```
+
+## 변수
 ### 지역 변수
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
@@ -112,3 +237,169 @@ struct MyStruct
 {
     int StructField;
 }
+```
+
+### 전역 변수(임시)
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Static|.|Lower Snake Case|.|
+
+```cpp
+static int static_variant;
+```
+
+### 전역 상수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Static Constant|.|Upper Snake Case|.|
+
+```cpp
+static constexpr int STATIC_CONSTANT = 10;
+```
+
+### 매크로 상수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Macro Constant|.|Upper Snake Case|.|
+
+```cpp
+#define MY_MACRO 10
+```
+
+## 네임스페이스
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Namespace|.|Pascal Case|.|
+
+```cpp
+namespace MyNamespace
+{
+    ...
+}
+```
+
+## 함수
+### 전역 함수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Static Function|.|Pascal Case|.|
+
+```cpp
+static int StaticFunction()
+{
+    ...
+}
+```
+
+### 멤버 함수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Normal Function|.|Pascal Case|.|
+
+```cpp
+class MyClass
+{
+public:
+    int MemberFunction()
+    {
+        ...
+    }
+}
+```
+
+### 인터페이스 함수
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Interface Function|.|Pascal Case|.|
+
+```cpp
+struct IMyInterface
+{
+    virtual int InterfaceFunction() = 0;
+}
+```
+
+### 매크로
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Macro|.|Upper Snake Case|.|
+
+```cpp
+#define MY_MACRO(x, y) ((x) + (y))
+```
+
+## 타입
+### 재정의
+|조건|접두사|규칙|접미사|
+|:-:|:-:|:-:|:-:|
+|Declaration|.|Pascal Case|.|
+
+```cpp
+using MyType = int;
+typedef int MyType;
+```
+
+# 코드 스타일
+## 간격
+### 코드 시작
+코드 시작 간격은 띄어쓰기 4개로 한다.
+
+```cpp
+int Function()
+{
+    // Any Code Start
+}
+```
+
+## 줄 바꿈
+### 코드 블록 괄호
+코드 블록 괄호는 줄을 바꿔서 작성한다.
+
+```cpp
+int Function()
+{
+    ...
+}
+```
+
+### 한 줄 if문
+retrun, break, continue 등 단순 명령어만 if문 (+ if else, else)을 축약해서 한 줄로 작성 할 수 있다.
+
+```cpp
+void Function(int* pointer)
+{
+    if (pointer == nullptr) return;
+}
+```
+
+### 길어진 매개 변수
+매개 변수가 길어질 때에는 매개변수마다 줄 바꿈을 할 수 있다. 다만 이때 모든 매개변수를 줄 바꿈 해야한다.
+
+```cpp
+// bad
+int a = Function(parameter1, parameter2, 
+                 parameter3, parameter4);
+
+// good
+int a = Function(parameter1, parameter2, parameter3, parameter4);
+
+// good
+int a = Function(parameter1,
+                 parameter2,
+                 parameter3,
+                 parameter4);
+```
+
+## 작성 요령
+### 매크로
+매크로는 특별한 경우(코드 생성 등)가 아니면 작성하지 않는다.
+매크로 함수는 inline 또는 static 함수로 대체하여 사용한다.
+매크로 상수는 constexpr로 대체하여 사용한다.
+
+### 타입 재정의
+타입 재정의는 typedef 보다 using을 사용한다.
+
+```cpp
+typedef int MyType; // bad
+using MyType = int; // good
+```
