@@ -1,5 +1,7 @@
 # 소개
 게임 인재원 6기 졸업 프로젝트 Vanishing Ground의 Wiki입니다.
+# Version Controls
+- [SVN] (https://svna.gameinjae.kr/svn/GA6thFinal_Ground)
 # 팀원
 ## 기획
 - 이정범
