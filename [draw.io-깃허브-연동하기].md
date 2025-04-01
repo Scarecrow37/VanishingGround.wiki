@@ -2,7 +2,7 @@
 
 [diagrams.net (Draw.io)](https://app.diagrams.net/)
 
-## **draw.io github 설치방법**
+## **draw.io github 설치 방법**
 
 [drawio GitHub Support](https://drawio-app.com/blog/github-support/)
 
