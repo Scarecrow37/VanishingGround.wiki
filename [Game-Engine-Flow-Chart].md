@@ -1,1 +1,1 @@
-<iframe src="https://viewer.diagrams.net/?url=https://raw.githubusercontent.com/Scarecrow37/VanishingGround/main/Diagram/GameEngineFlowChart.drawio" width="900" height="600"></iframe>
+![Game Engine Flowchart](https://raw.githubusercontent.com/Scarecrow37/VanishingGround/main/Diagram/GameEngineFlowChart.drawio.svg)
