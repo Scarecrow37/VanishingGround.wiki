@@ -1,8 +1,8 @@
-## **drawio 링크**  
+## **draw.io 링크**  
 
 [diagrams.net (Draw.io)](https://app.diagrams.net/)
 
-## **drawio github 설치방법**
+## **draw.io github 설치방법**
 
 [drawio GitHub Support](https://drawio-app.com/blog/github-support/)
 
