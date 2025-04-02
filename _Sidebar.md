@@ -9,5 +9,5 @@
 - [Clang-Format](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Clang%E2%80%90Format-Conventions)
 
 ## [Version Controls](https://github.com/Scarecrow37/VanishingGround/wiki/%5BVersion-Controls%5D-Home)
+### [GIT](https://github.com/Scarecrow37/VanishingGround/wiki/%5BVersion-Controls%5D-GIT)
 ### [SVN](https://svna.gameinjae.kr/svn/GA6thFinal_Ground)
-### [GIT](https://github.com/Scarecrow37/VanishingGround)
