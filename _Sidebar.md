@@ -5,7 +5,7 @@
 
 ## [Rule](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Home)
 ### [Conventions](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Conventions)
-- [C++](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Conventions%5D-CPP)
+- [C++](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-CPP-Coding-Conventions)
 - [Clang-Format](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Conventions%5D-Clang%E2%80%90Format)
 
 ## Source Controls
