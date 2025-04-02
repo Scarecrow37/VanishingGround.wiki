@@ -11,6 +11,7 @@ AllowShortBlocksOnASingleLine: Empty
 AllowShortFunctionsOnASingleLine: Inline
 
 PointerAlignment: Left
+
 ReferenceAlignment: Left
 
 IndentWidth: 4
