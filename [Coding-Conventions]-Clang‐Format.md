@@ -1,5 +1,6 @@
 # Format
 \---
+
 BasedOnStyle: Microsoft
 
 ColumnLimit: 80
