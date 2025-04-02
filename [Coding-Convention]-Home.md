@@ -4,5 +4,5 @@ Project **Vanishing Ground**에서 사용하는 Coding Conventions에 대해 정
 # 언어
 - [C++](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Conventions%5D-CPP)
 
-# Fomatting
+# Fomatter
 - [Clang-Format](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Conventions%5D-Clang%E2%80%90Format)
