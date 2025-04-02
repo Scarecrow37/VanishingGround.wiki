@@ -22,10 +22,9 @@
 - 디버깅 친화 코드 (25/03/31 추가)
 - 리터럴 비교 코드 안정성 (25/03/31 추가)
 - 매직 넘버 (25/03/31 추가)
-- 필터 대신 폴더 구조
-- private 멤버
-- extern 키워드
-- static 키워드
+- Folder 방식 (25/04/02 추가)
+- 접근 한정자 (25/04/02 추가)
+- static & extern 키워드 (규칙 없음: 용도에 맞게 사용)
 
 ***
 
@@ -46,19 +45,8 @@ namespace MyNamespace
 	using MyType = int;
 	typedef int MyType;
 
-	// Static Variant
-	static int static_variant;
-
-	// Static Constant Variable
-	static constexpr int STATIC_CONSTANT_VARIANT = 20;
-
-	// Static Function
-	static int StaticFunction(const int myParameter)
-	{
-                // Local Variant
-		const int localVariant = myParameter * 10;
-		return localVariant;
-	}
+	// Global Variant
+	int global_variant;
 
 	// Struct
 	struct MyStruct
@@ -87,6 +75,8 @@ namespace MyNamespace
 	class MyClass
 	{
 	public:
+                static constexpr int COMPILE_TIME_CONSTANT = 20;
+
 		MyClass() = default;
 
 		// Member Function
@@ -114,7 +104,7 @@ namespace MyNamespace
 		}
 
 		// Create Allocated Data
-		static void CreateAllocatedData(int** pointerContainer)
+		void CreateAllocatedData(int** pointerContainer)
 		{
 			*pointerContainer = new int;
 		}
@@ -248,22 +238,22 @@ struct MyStruct
 }
 ```
 
-### 전역 변수(임시)
+### 전역 변수
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
-|Static|.|Lower Snake Case|.|
+|Global|.|Lower Snake Case|.|
 
 ```cpp
-static int static_variant;
+int global_variant;
 ```
 
-### 전역 상수
+### 컴파일 타임 상수
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
-|Static Constant|.|Upper Snake Case|.|
+|Constant|.|Upper Snake Case|.|
 
 ```cpp
-static constexpr int STATIC_CONSTANT = 10;
+constexpr int COMPILE_TIME_CONSTANT = 10;
 ```
 
 ### 매크로 상수
@@ -682,3 +672,43 @@ Module* module = System->GetModule();
 Database* database = module->GetDatabase();
 int data = database->GetData();
 ```
+
+### 접근 한정자
+- class의 멤버 변수는 private으로 선언해야 합니다.
+- 멤버 변수의 값 변경 또는 값 접근은 Getter & Setter를 사용합니다.
+```cpp
+// bad
+class MyClass
+{
+public:
+    int MyMember;
+}
+
+// good
+class MyClass
+{
+public:
+    int GetMyMember() const
+    {
+        return _myMember;
+    }
+
+    void SetMyMember(int myMember)
+    {
+        _myMember = myMember;
+    }
+private:
+    int _myMember;
+}
+```
+
+## 프로젝트
+### Folder 방식
+![Folder](https://github.com/user-attachments/assets/3b49c203-d7a3-46cc-9093-89bac77e021a)
+- 붉은색 원으로 표시되어 있는 아이콘을 누르면 Folder 방식을 사용할 수 있습니다.
+- Visual Studio에서 제공하는 Filter 방식은 사용하지 않고 Folder 방식을 사용합니다.
+- Folder 방식은 다음과 같은 장점이 있습니다.
+ - 실제 폴더 구조와 동일하여 관리가 용이함
+ - GIT, SVN 등 소스 관리 시스템과 호환성이 좋음
+
+
