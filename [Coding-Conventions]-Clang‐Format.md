@@ -1,6 +1,5 @@
 # Format
----
-
+\---
 BasedOnStyle: Microsoft
 
 ColumnLimit: 80
@@ -23,7 +22,10 @@ AlignConsecutiveAssignments: true
 
 AlignConsecutiveDeclarations: true
 
-...
+NamespaceIndentation: All
+
+AccessModifierOffset: -4
+
 # Description
 
 ## BasedOnStyle
