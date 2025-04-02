@@ -8,5 +8,7 @@
 - [C++](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Conventions%5D-CPP)
 - [Clang-Format](https://github.com/Scarecrow37/VanishingGround/wiki/%5BCoding-Conventions%5D-Clang%E2%80%90Format)
 
-## Source Control
-### [SVN](https://svna.gameinjae.kr/svn/GA6thFinal_Ground)
+## Source Controls
+### Version Controls
+- [SVN](https://svna.gameinjae.kr/svn/GA6thFinal_Ground)
+- [GIT](https://github.com/Scarecrow37/VanishingGround)
