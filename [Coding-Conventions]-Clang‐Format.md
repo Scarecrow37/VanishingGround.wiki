@@ -1,4 +1,5 @@
 # Format
+---
 
 BasedOnStyle: Microsoft
 
@@ -22,6 +23,7 @@ AlignConsecutiveAssignments: true
 
 AlignConsecutiveDeclarations: true
 
+...
 # Description
 
 ## BasedOnStyle
