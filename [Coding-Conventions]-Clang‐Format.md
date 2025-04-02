@@ -29,19 +29,19 @@ AlignConsecutiveDeclarations: true
 
 ### LLVM
 
-[[LLVM Coding Standards — LLVM 21.0.0git documentation](https://llvm.org/docs/CodingStandards.html)](https://llvm.org/docs/CodingStandards.html)
+[LLVM Coding Standards — LLVM 21.0.0git documentation](https://llvm.org/docs/CodingStandards.html)
 
 LLVM 코딩 스타일을 기준으로 합니다.
 
 ### Google
 
-[[Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)](https://google.github.io/styleguide/cppguide.html)
+[Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 
 Google 코딩 스타일을 기준으로 합니다.
 
 ### Chromium
 
-[[Chromium coding style](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/styleguide/styleguide.md)](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/styleguide/styleguide.md)
+[Chromium coding style](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/styleguide/styleguide.md)
 
 Chromium 코딩 스타일을 기준으로 합니다.
 
@@ -53,19 +53,19 @@ Mozilla 코딩 스타일을 기준으로 합니다.
 
 ### WebKit
 
-[[Code Style Guidelines](https://www.webkit.org/code-style-guidelines/)](https://www.webkit.org/code-style-guidelines/)
+[Code Style Guidelines](https://www.webkit.org/code-style-guidelines/)
 
 WebKit 코딩 스타일을 기준으로 합니다.
 
 ### Microsoft
 
-[[.NET code style rule options - .NET](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/code-style-rule-options)](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/code-style-rule-options)
+[.NET code style rule options - .NET](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/code-style-rule-options)
 
 Microsoft 코딩 스타일을 기준으로 합니다.
 
 ### GNU
 
-[[GNU Coding Standards](https://www.gnu.org/prep/standards/standards.html)](https://www.gnu.org/prep/standards/standards.html)
+[GNU Coding Standards](https://www.gnu.org/prep/standards/standards.html)
 
 GNU 코딩 스타일을 기준으로 합니다.
 
@@ -509,16 +509,16 @@ int (*f)();
 
 ## 공식 문서
 
-[[Welcome to Clang's documentation! — Clang 21.0.0git documentation](https://clang.llvm.org/docs/index.html)](https://clang.llvm.org/docs/index.html)
+[Welcome to Clang's documentation! — Clang 21.0.0git documentation](https://clang.llvm.org/docs/index.html)
 
 ## MSDN
 
-[[옵션, 텍스트 편집기, C/C++, 서식 - Visual Studio (Windows)](https://learn.microsoft.com/ko-kr/visualstudio/ide/reference/options-text-editor-c-cpp-formatting?view=vs-2022)](https://learn.microsoft.com/ko-kr/visualstudio/ide/reference/options-text-editor-c-cpp-formatting?view=vs-2022)
+[옵션, 텍스트 편집기, C/C++, 서식 - Visual Studio (Windows)](https://learn.microsoft.com/ko-kr/visualstudio/ide/reference/options-text-editor-c-cpp-formatting?view=vs-2022)
 
 ## Blog(SCRIPTS BY)
 
-[[개발 시간을 줄여주는 코드 포매터(Code Formatter)와 그 종류(Clang-Format, Black 등)](https://nx006.tistory.com/62)](https://nx006.tistory.com/62)
+[개발 시간을 줄여주는 코드 포매터(Code Formatter)와 그 종류(Clang-Format, Black 등)](https://nx006.tistory.com/62)
 
 ## Clang-Format Configurator
 
-[[clang-format configurator](https://zed0.co.uk/clang-format-configurator/)](https://zed0.co.uk/clang-format-configurator/)
+[clang-format configurator](https://zed0.co.uk/clang-format-configurator/)
