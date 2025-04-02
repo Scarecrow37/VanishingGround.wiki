@@ -25,6 +25,8 @@
 - Folder 방식 (25/04/02 추가)
 - 접근 한정자 (25/04/02 추가)
 - static & extern 키워드 (규칙 없음: 용도에 맞게 사용)
+- Global 변수 스타일 변경 (25/04/02 수정)
+- namespace 규칙 (25/04/02 추가)
 
 ***
 
@@ -41,84 +43,87 @@
 // Namespace
 namespace MyNamespace
 {
-	// Using Declaration
-	using MyType = int;
-	typedef int MyType;
+    // Using Declaration
+    using MyType = int;
+    typedef int MyType;
 
-	// Global Variant
-	int global_variant;
+    namespace Global
+    {
+        // Global Variant
+        int globalVariant;
+    }
 
-	// Struct
-	struct MyStruct
-	{
-		// Field
-		int StructField;
-	};
+    // Struct
+    struct MyStruct
+    {
+        // Field
+        int StructField;
+    };
 
-	// Interface
-	struct IMyInterface
-	{
-		// InterfaceFunction
-		virtual void InterfaceFunction() = 0;
-	};
+    // Interface
+    struct IMyInterface
+    {
+        // InterfaceFunction
+        virtual void InterfaceFunction() = 0;
+    };
 
-	// Function Object
-	struct FunctionObject
-	{
-		int operator()(const int myParameter) const
-		{
-			return myParameter;
-		}
-	};
+    // Function Object
+    struct FunctionObject
+    {
+        int operator()(const int myParameter) const
+        {
+            return myParameter;
+        }
+    };
 
-	// Class
-	class MyClass
-	{
-	public:
-                static constexpr int COMPILE_TIME_CONSTANT = 20;
+    // Class
+    class MyClass
+    {
+    public:
+        static constexpr int COMPILE_TIME_CONSTANT = 20;
 
-		MyClass() = default;
+        MyClass() = default;
 
-		// Member Function
-		int MemberFunction() const
-		{
-			return _myPrivateMember * 2;
-		}
+        // Member Function
+        int MemberFunction() const
+        {
+            return _myPrivateMember * 2;
+        }
 
-		// Getter
-		int GetMemberVariant() const
-		{
-			return _myPrivateMember;
-		}
+        // Getter
+        int GetMemberVariant() const
+        {
+            return _myPrivateMember;
+        }
 
-		// Setter
-		void SetMemberVariant(const int myParameter)
-		{
-			_myPrivateMember = myParameter;
-		}
+        // Setter
+        void SetMemberVariant(const int myParameter)
+        {
+            _myPrivateMember = myParameter;
+        }
 
-		// Get State Managed Pointer
-		int* GetStatePointer() const
-		{
-			return _statePointer;
-		}
+        // Get State Managed Pointer
+        int* GetStatePointer() const
+        {
+            return _statePointer;
+        }
 
-		// Create Allocated Data
-		void CreateAllocatedData(int** pointerContainer)
-		{
-			*pointerContainer = new int;
-		}
+        // Create Allocated Data
+        void CreateAllocatedData(int** pointerContainer)
+        {
+            *pointerContainer = new int;
+        }
 
-		// Public Member
-		int MyPublicMember;
+        // Public Member
+        int MyPublicMember;
 
-	private:
-		// Private Member
-		int _myPrivateMember;
+    private:
+        // Private Member
+        int _myPrivateMember;
 
-		// State Managed Pointer
-		int* _statePointer;
-	};
+        // State Managed Pointer
+        int* _statePointer;
+    };
 }
 
 ```
@@ -241,10 +246,13 @@ struct MyStruct
 ### 전역 변수
 |조건|접두사|규칙|접미사|
 |:-:|:-:|:-:|:-:|
-|Global|.|Lower Snake Case|.|
+|Global|.|Global namespace & Camel Case|.|
 
 ```cpp
-int global_variant;
+namespace Global
+{
+    int globalVariant;
+}
 ```
 
 ### 컴파일 타임 상수
@@ -699,6 +707,23 @@ public:
     }
 private:
     int _myMember;
+}
+```
+
+### namesapce 규칙
+- 모든 프로젝트는 자신만의 고유한 namespace를 가져야 한다.
+```cpp
+// bad
+class MyClass
+{
+}
+
+// good
+namespace MyProject
+{
+    class MyClass
+    {
+    }
 }
 ```
 
