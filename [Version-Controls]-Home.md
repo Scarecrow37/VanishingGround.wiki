@@ -101,6 +101,7 @@ ProjectRoot
 *.so
 *.so.*
 *.dylib
+*.cso
 
 # Executables
 *.exe
