@@ -2,7 +2,9 @@
 ### Engine
 <details>
   <summary>Diagram</summary>
-- [Game Engine Flow Chart](https://github.com/Scarecrow37/VanishingGround/wiki/%5BGame-Engine-Flow-Chart%5D)
+  <ul>
+    <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BGame-Engine-Flow-Chart%5D">Game Engine Flow Chart</a></li>
+  </ul>
 </details>
 <details>
   <summary>Class Core</summary>
