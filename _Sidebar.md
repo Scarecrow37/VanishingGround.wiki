@@ -7,6 +7,7 @@
 ### [Conventions](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Conventions)
 - [C++](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-CPP-Coding-Conventions)
 - [Clang-Format](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Clang%E2%80%90Format-Conventions)
+- [Clang-Tidy](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Clang%E2%80%90Tidy-Conventions)
 
 ## [Version Controls](https://github.com/Scarecrow37/VanishingGround/wiki/%5BVersion-Controls%5D-Home)
 ### [GIT](https://github.com/Scarecrow37/VanishingGround/wiki/%5BVersion-Controls%5D-GIT)
