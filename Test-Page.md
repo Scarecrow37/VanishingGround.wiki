@@ -1,1 +1,1 @@
-[Empty](https://raw.githubusercontent.com/Scarecrow37/VanishingGround/refs/heads/main/.github/ISSUE_TEMPLATE/%EA%B8%B0%EB%8A%A5-%EC%9A%94%EC%B2%AD.md)
+https://raw.githubusercontent.com/Scarecrow37/VanishingGround/refs/heads/main/.github/ISSUE_TEMPLATE/%EA%B8%B0%EB%8A%A5-%EC%9A%94%EC%B2%AD.md
