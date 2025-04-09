@@ -8,7 +8,9 @@
 </details>
 <details>
   <summary>Class Core</summary>
-
+ <ul>
+    <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-Property">Property</a></li>
+  </ul>
 </details>
 
 ### Graphics
