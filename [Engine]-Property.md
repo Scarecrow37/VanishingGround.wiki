@@ -1,6 +1,5 @@
-# TProperty
-
-분류: Class, ClassCore
+# Notion Page
+[Property notion] (https://toothsome-diplodocus-209.notion.site/TProperty-1d0ce05559d580dda15ddd565286e4df)
 
 # TProperty
 
