@@ -3,7 +3,7 @@
 ## 적용 방법
 1. 위 파일을 다운로드 받습니다.
 2. 파일 명은 공백, 확장자는 .clang-format으로 바꿉니다. (".clang-format")
-3. 해당 파일을 .cpp와 .h 파일이 있는 동일한 경로에 복사합니다.
+3. Solution Root Directory에 파일을 복사합니다.
 4. Visual Studio에서 Formatting(Ctrl + K -> Ctrl + D)을 실행합니다.
 
 # Format
