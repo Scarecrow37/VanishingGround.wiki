@@ -116,15 +116,6 @@ plugin_home_feature_weapon -> develop
 ### 그 외
 Blank 템플릿으로 작성
 
-```markdown
-### 이슈 상세 내용
-- 이슈 내용 요약 설명
-
-### 체크리스트
-- [ ] TODO1
-- [ ] TODO2
-```
-
 # 방법
 ## Issue
 ### Issue 등록
