@@ -107,6 +107,14 @@ plugin_home_feature_weapon -> develop
 ```
 
 ## Issue
+### 버그 제보
+버그 제보 템플릿으로 작성
+
+### 기능 요청
+기능 요청 템플릿으로 작성
+
+### 그 외
+Blank 템플릿으로 작성
 
 ```markdown
 ### 이슈 상세 내용
@@ -118,6 +126,11 @@ plugin_home_feature_weapon -> develop
 ```
 
 # 방법
+## Issue
+### Issue 등록
+![image](https://github.com/user-attachments/assets/d9c7ae44-5457-43ab-a044-df9d3f65d477)
+
+
 ## Pull Request
 
 ### Pull Request 확인
