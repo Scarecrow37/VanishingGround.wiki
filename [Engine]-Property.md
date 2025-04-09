@@ -79,10 +79,7 @@ private:
 ```
 
 <aside>
-💡
-
-SETTER 함수 내에서 value는 SETTER 함수로 전달 받은 매개변수입니다.
-
+💡 SETTER 함수 내에서 value는 SETTER 함수로 전달 받은 매개변수입니다.
 </aside>
 
 ### #define GETTER_ONLY(type, property_name)
