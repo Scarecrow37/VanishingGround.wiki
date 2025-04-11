@@ -108,6 +108,7 @@ plugin_home_feature_weapon -> develop
 
 ## Issue
 ### 버그 제보
+버그 제보 Template으로 작성
 ```YAML
 name: 버그 제보
 description: 발생한 버그를 제보합니다. 생성된 이슈는 Jira와 연동되며, branch가 자동으로 생성됩니다.
@@ -204,6 +205,7 @@ body:
 ```
 
 ### 기능 요청
+기능 요청 Template으로 작성
 ```YAML
 name: 기능 요청
 description: 필요한 기능을 요청합니다. 생성된 이슈는 Jira와 연동되며, branch가 자동으로 생성됩니다.
