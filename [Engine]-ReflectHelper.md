@@ -158,7 +158,7 @@ void MyFunc()
 
 DeserializedReflectFields(); 맴버 함수를 호출하면, 역직렬화해서 리플렉션 맴버의 값을 대입할 수 있습니다.
 
-```json
+```cpp
 void MyFunc()
 {
     MyBaseClass base;
