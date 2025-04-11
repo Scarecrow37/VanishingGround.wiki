@@ -131,8 +131,8 @@ void MyFunc()
 {
     MyBaseClass base;
 
-    base.ReflectionFields->myInt = 10;
-    base.ReflectionFields->myFloat = 3.14f;
+    base.ReflectFields->myInt = 10;
+    base.ReflectFields->myFloat = 3.14f;
 }
 ```
 
@@ -143,8 +143,8 @@ void MyFunc()
 {
     MyBaseClass base;
 
-    base.ReflectionFields->myInt = 10;
-    base.ReflectionFields->myFloat = 3.14f;
+    base.ReflectFields->myInt = 10;
+    base.ReflectFields->myFloat = 3.14f;
 
     std::string serializedData = base.SerializedReflectFields();
 }
@@ -163,8 +163,8 @@ void MyFunc()
 {
     MyBaseClass base;
 
-    base.ReflectionFields->myInt = 10;
-    base.ReflectionFields->myFloat = 3.14f;
+    base.ReflectFields->myInt = 10;
+    base.ReflectFields->myFloat = 3.14f;
 
     std::string serializedData = base.SerializedReflectFields();
     base.DeserializedReflectFields(serializedData);
@@ -210,8 +210,8 @@ public:
     virtual ~MyBaseClass() override = default;
 
     REFLECT_PROPERTY(
-        ReflectionFields->myInt,
-        ReflectionFields->myFloat
+        ReflectFields->myInt,
+        ReflectFields->myFloat
         )
 public:
     REFLECT_FIELDS_BEGIN(ReflectSerializer)
@@ -251,8 +251,8 @@ public:
     REFLECT_PROPERTY(
         myDouble,
         myString,
-        ReflectionFields->myInt,
-        ReflectionFields->myFloat
+        ReflectFields->myInt,
+        ReflectFields->myFloat
         )
 
     GETTER(double, myDouble)
@@ -358,7 +358,7 @@ public:
 
 void MyBaseClass::SerializedReflectEvent() 
 {
-    std::memcpy(ReflectionFields->position.data(), &_position.x, sizeof(_position));
+    std::memcpy(ReflectFields->position.data(), &_position.x, sizeof(_position));
 }
 ```
 
@@ -421,12 +421,12 @@ public:
 
 void MyBaseClass::SerializedReflectEvent() 
 {
-    std::memcpy(ReflectionFields->position.data(), &_position.x, sizeof(_position));
+    std::memcpy(ReflectFields->position.data(), &_position.x, sizeof(_position));
 }
 
 void MyBaseClass::DeserializedReflectEvent() 
 {
-    _position = Vector3(ReflectionFields->position.data());
+    _position = Vector3(ReflectFields->position.data());
 }
 ```
 
