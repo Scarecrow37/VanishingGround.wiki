@@ -1,3 +1,5 @@
+# ❌ 현재 사용하지 않습니다.
+
 # **File**
 
 [clang-tidy.txt](https://github.com/user-attachments/files/19659413/clang-tidy.txt)
