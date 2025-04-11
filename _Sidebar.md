@@ -12,7 +12,7 @@
     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-Property">Property</a></li>
   </ul>
  <ul>
-    <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-ReflectHelper">ReflectHelper</a></li>
+    <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-GameObject">GameObject</a></li>
   </ul>
 </details>
 <details>
