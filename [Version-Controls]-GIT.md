@@ -32,7 +32,7 @@
 ### Branch
 
 - 개발 초기를 제외하고 자신이 개발할 feature Branch만 생성 할 수 있다.
-    - 규칙은feature_[feature name]이다.
+    - 규칙은feature/[feature_name]이다.
     
     | 접두사 | feature/ |
     | --- | --- |
@@ -40,6 +40,20 @@
     | 예시 | feature/level_design, feature/fade |
 - 자신이 작업 중인 feature Branch에서만 작업 할 수 있다.
 - feature가 작업이 완료되면 develop Branch로 병합한다.
+- develop 또는 release에서 발견 된 이슈는 fix Branch를 생성하여 수정한다.
+    - 규칙은fix/[issue_name]이다.
+    
+    | 접두사 | fix/ |
+    | --- | --- |
+    | 표기법 | lower_snake_case |
+    | 예시 | fix/level_design, fix/fade |
+- main에서 발견 된 이슈는 hotfix Branch를 생성하여 수정한다.
+    - 규칙은hotfix/[issue_name]이다.
+    
+    | 접두사 | hotfix/ |
+    | --- | --- |
+    | 표기법 | lower_snake_case |
+    | 예시 | hotfix/level_design, fix/fade |
 
 ---
 
