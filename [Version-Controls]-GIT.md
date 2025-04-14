@@ -34,10 +34,10 @@
 - 개발 초기를 제외하고 자신이 개발할 feature Branch만 생성 할 수 있다.
     - 규칙은feature_[feature name]이다.
     
-    | 접두사 | feature_ |
+    | 접두사 | feature/ |
     | --- | --- |
     | 표기법 | lower_snake_case |
-    | 예시 | feature_level_design, feature_fade |
+    | 예시 | feature/level_design, feature/fade |
 - 자신이 작업 중인 feature Branch에서만 작업 할 수 있다.
 - feature가 작업이 완료되면 develop Branch로 병합한다.
 
@@ -86,24 +86,41 @@
 ```markdown
 **Pull Request 제목은 위에 커밋 메시지와 동일하게 작성해주세요.(아래 예시 처럼)**
 
-[FEAT] 새로운 기능에 대한 커밋
+[FEAT] 새로운 기능에 대한 풀 리퀘스트
+[FIX] 버그 수정에 대한 풀 리퀘스트
+[BUILD] 빌드 관련 파일 수정에 대한 풀 리퀘스트
+[CHORE] 그 외 자잘한 수정에 대한 풀 리퀘스트
+[CI] CI 관련 설정 수정에 대한 풀 리퀘스트
+[DOCS] 문서 수정에 대한 풀 리퀘스트
+[STYLE] 코드 스타일 혹은 포맷 등에 관한 풀 리퀘스트 
+[REFACTOR] 코드 리팩토링에 대한 풀 리퀘스트
+[TEST] 테스트 코드 수정에 대한 풀 리퀘스트
 ```
 
 ```markdown
-### PR 타입
-- [ ] 기능 추가
-- [ ] 기능 삭제
-- [ ] 버그 수정
-- [x] 코드 리팩토링
+## 🎯 반영 브랜치
+feature/feature_name -> develop
 
-### 반영 브랜치
-plugin_home_feature_weapon -> develop
+---
 
-### 변경 사항
-- weapon 클래스를 추가하고 해당 class 에 새로운 actor 를 추가했습니다.
+## 🛠️ 변경 사항
+- 어떤 작업을 했는지 요약
+- 주요 변경 사항 bullet point로 작성
 
-### 테스트 결과
-- 테스트 결과 이상 없습니다.
+---
+
+## ✅ 체크리스트
+- [ ] 코드에 불필요한 로그는 제거했나요?
+- [ ] 코드에 불필요한 주석은 제거했나요?
+- [ ] 새로운 컴포넌트/함수에 대해 테스트 코드를 작성했나요?
+- [ ] 코드 스타일 가이드를 따랐나요?
+
+---
+
+## 📎 참고 이슈
+관련된 Git Issue 번호와 Jira Ticket Number 링크  
+- Git Issue: #
+- Jira Ticket Number: VG-
 ```
 
 ## Issue
