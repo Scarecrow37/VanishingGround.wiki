@@ -32,12 +32,12 @@
 
 ## [Editor](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D)
 
-[Tutorial](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
+[[Editor] Tutorial](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
 
 <details>
   <summary>EditorTool</summary>
   <ul>
-     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4">[Editor] EditorTool 클래스</a></li>
+[[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4)
   </ul>
 </details>
 
