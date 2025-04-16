@@ -18,6 +18,11 @@ Reflect-cpp 라이브러리를 랩핑해서, 클래스 상속관계 구조에서
 vcpkg install reflectcpp
 ```
 
+또한, yaml형식을 사용하기 위해서 추가적인 vcpkg 설치가 요구됩니다.
+```cpp
+vcpkg install yaml-cpp
+```
+
 c++ 클래스간 상속 지원을 위해 리플랙션용 매크로는 다양한 가상함수들을 자동으로 정의 및 override 합니다.
 
 직접 정의하거나, 사용자가 호출 가능한 함수는 Pascal Case로 정의되어있습니다.
