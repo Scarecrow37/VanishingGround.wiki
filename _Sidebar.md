@@ -32,7 +32,7 @@
 
 ## [Editor](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D)
 
-[시작 가이드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
+[Tutorial](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
 
 <details>
   <summary>EditorTool</summary>
