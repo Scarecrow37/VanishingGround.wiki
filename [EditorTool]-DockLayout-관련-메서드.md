@@ -66,14 +66,6 @@ DockLayout layout
     }
     ```
     ![](https://absorbing-sole-136.notion.site/image/attachment%3Ae033b1a4-332c-4cb2-bbff-01258808049d%3Aimage.png?table=block&id=1d6c4d13-1829-802f-b43b-fb4ad7ff801c&spaceId=77704db0-765d-4d32-9a39-c151d8eef7e1&width=1360&userId=&cache=v2)
-    
-
-## 관련 문서
-
-[[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4)
-
-[[Editor] DockLayout 구조체](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-DockLayout-%EA%B5%AC%EC%A1%B0%EC%B2%B4)
-
 
 ***
 
@@ -108,4 +100,8 @@ DockLayout GetDockLayout();
 ## 사용 예시
 
 
-## 관련 문서
+# 관련 문서
+
+[[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4)
+
+[[Editor] DockLayout 구조체](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-DockLayout-%EA%B5%AC%EC%A1%B0%EC%B2%B4)
