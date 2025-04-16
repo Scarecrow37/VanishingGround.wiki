@@ -24,11 +24,11 @@ virtual void OnFrame();
 
 ## 설명
 
-이 함수는 ImGui::Begin 호출 직후에 실행됩니다.
+이 함수는 `ImGui::Begin` 호출 직후에 실행됩니다.
 
 사용자는 이 함수를 override하여 원하는 동작을 구현할 수 있습니다.
 
-`OnFrame` 메서드가 종료되면 ImGui::End가 호출되어 프레임이 닫힙니다.
+`OnFrame` 메서드가 종료되면 `ImGui::End`가 호출되어 프레임이 닫힙니다.
 
 
 ## 사용 예시
