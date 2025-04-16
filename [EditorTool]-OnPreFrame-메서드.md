@@ -36,4 +36,4 @@ Frame이 열리기 직전에 스타일 변경이나 초기화가 필요한 경�
 
 [[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4)
 
-[Gui 생명주기(LifeCycle)](https://www.notion.so/Gui-LifeCycle-1d5c4d1318298015bba2f6057090ad82?pvs=21)
+[[Editor] Gui 생명주기(LifeCycle)](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle)
