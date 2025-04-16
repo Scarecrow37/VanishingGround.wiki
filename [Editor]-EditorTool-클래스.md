@@ -17,11 +17,11 @@
 
 > **Etc.**
 > 
-[[EditorTool] DockLayout 관련 메서드]()
+[[EditorTool] DockLayout 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-DockLayout-%EA%B4%80%EB%A0%A8-%EB%A9%94%EC%84%9C%EB%93%9C)
 
 [[EditorTool] WindowFlag 관련 메서드]()
 
-[[EditorTool] Lock 관련 메서드]()
+[[EditorTool] Lock 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-Lock-%EA%B4%80%EB%A0%A8-%EB%A9%94%EC%84%9C%EB%93%9C)
 
 ## 설명
 
