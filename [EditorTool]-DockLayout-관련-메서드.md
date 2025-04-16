@@ -65,8 +65,7 @@ DockLayout layout
         SetDockLayout(DockLayout::DOWN);
     }
     ```
-    
-    ![image.png](%5BEditorTool%5D%20DockLayout%20%E1%84%80%E1%85%AA%E1%86%AB%E1%84%85%E1%85%A7%E1%86%AB%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d6c4d13182980409207f10764151e81/image.png)
+    ![](https://absorbing-sole-136.notion.site/image/attachment%3Ae033b1a4-332c-4cb2-bbff-01258808049d%3Aimage.png?table=block&id=1d6c4d13-1829-802f-b43b-fb4ad7ff801c&spaceId=77704db0-765d-4d32-9a39-c151d8eef7e1&width=1360&userId=&cache=v2)
     
 
 ## 관련 문서
