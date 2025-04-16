@@ -1,3 +1,5 @@
+[[Notion Link]](https://absorbing-sole-136.notion.site/EditorTool-OnPreFrame-1d5c4d131829807b9315fa0a0726e6ef)
+
 Gui의 Frame이 열리기 직전에 호출되는 콜백 함수입니다.
 
 사용자는 이 함수를 override하여 원하는 동작을 구현할 수 있습니다.
