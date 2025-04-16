@@ -7,5 +7,7 @@
 [시작 가이드]
 
 [[Editor] IEditorObject 인터페이스]()
+
 [[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool)
+
 [[Editor] EditorMenu 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu)
