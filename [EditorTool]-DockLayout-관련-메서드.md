@@ -12,7 +12,7 @@ void SetDockLayout(DockLayout layout);
 
 ## 매개변수
 
-DockLayout layout
+`DockLayout` layout
 
 : 도킹 레이아웃의 영역입니다.
 
@@ -85,7 +85,7 @@ DockLayout GetDockLayout();
 
 ## 반환 값
 
-[DockLayout](https://www.notion.so/Editor-DockLayout-1d6c4d131829800db201cc52eef6cc9a?pvs=21) 
+[`DockLayout`](https://www.notion.so/Editor-DockLayout-1d6c4d131829800db201cc52eef6cc9a?pvs=21) 
 
 : 해당 객체의 도킹 레이아웃 영역입니다.
 
