@@ -31,15 +31,17 @@
 ### Graphics
 
 ### Editor
-[Overview](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Overview)
+[개요](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Overview)
 
 [시작 가이드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
+
 <details>
   <summary>EditorTool</summary>
   <ul>
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool">EditorTool</a></li>
   </ul>
 </details>
+
 <details>
   <summary>EditorMenu</summary>
   <ul>
