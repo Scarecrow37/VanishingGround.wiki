@@ -1,3 +1,5 @@
+## 구문
+
 ```cpp
 enum class DockLayout
 {
@@ -10,3 +12,9 @@ enum class DockLayout
     END,
 };
 ```
+## 상수
+
+
+
+## 설명
+
