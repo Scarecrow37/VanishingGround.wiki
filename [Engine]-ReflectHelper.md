@@ -18,7 +18,7 @@ Reflect-cpp 라이브러리를 랩핑해서, 클래스 상속관계 구조에서
 vcpkg install reflectcpp
 ```
 
-또한, yaml형식을 사용하기 위해서 추가적인 vcpkg 설치가 요구됩니다.
+또한, 저희는 yaml형식을 사용하기 때문에 Reflect-cpp에서 추가적인 vcpkg 설치를 요구합니다.
 ```cpp
 vcpkg install yaml-cpp
 ```
