@@ -30,6 +30,7 @@
 
 ### Graphics
 ### Editor
+<li><https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Editor>Editor</a></li>
 <details>
   <summary>EditorTool</summary>
   <ul>
