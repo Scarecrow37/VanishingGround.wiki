@@ -22,7 +22,7 @@ virtual void OnPostFrame();
 
 ## 설명
 
-해당 함수는 ImGui::Begin 호출 직후에 호출됩니다.
+해당 함수는 `ImGui::Begin` 호출 직후에 호출됩니다.
 
 사용자는 해당 함수를 override하여 재정의할 수 있습니다.
 
