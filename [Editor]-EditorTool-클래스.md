@@ -4,8 +4,6 @@
 
 모든 에디터 툴은 이 클래스를 상속받아 구현되며, **프레임 단위의 GUI 갱신**, **도킹 레이아웃**, 팝업 **컨텍스트 메뉴** 등을 지원합니다.
 
-
-
 ## 메서드
 
 `EditorTool`에는 다음과 같은 메서드가 있습니다.
@@ -28,6 +26,6 @@
 
 ## 설명
 
-`EditorTool` 을 상속한 Gui클래스는 `ImGui::Begin` 와 `ImGui::End`를 통해 프레임을 열고 닫습니다.
+`EditorTool` 을 상속한 Gui클래스는 `ImGui::DockSpace`의 내부에서 `ImGui::Begin` 와 `ImGui::End`를 통해 프레임을 열고 닫습니다.
 
 [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/)를 통해 플래그를 바꿀 수 있도록 지원하지만, `ImGuiWindowFlags_NoCollapse`플래그는 독립적으로 항상 활성화 되어있습니다.
