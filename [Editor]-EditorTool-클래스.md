@@ -18,7 +18,7 @@
 
 > 그 외
 > 
-[[[EditorTool] DockLayout 관련 메서드](https://www.notion.so/EditorTool-DockLayout-1d6c4d13182980409207f10764151e81?pvs=21)](https://www.notion.so/EditorTool-DockLayout-1d6c4d13182980409207f10764151e81?pvs=21)
+[[EditorTool] DockLayout 관련 메서드](https://www.notion.so/EditorTool-DockLayout-1d6c4d13182980409207f10764151e81?pvs=21)
 
 [[[EditorTool] WindowFlag 관련 메서드](https://www.notion.so/EditorTool-WindowFlag-1d6c4d1318298055b21eec4ec3c90ca6?pvs=21)](https://www.notion.so/EditorTool-WindowFlag-1d6c4d1318298055b21eec4ec3c90ca6?pvs=21)
 
