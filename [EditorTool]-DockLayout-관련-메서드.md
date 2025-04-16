@@ -12,7 +12,7 @@ void SetDockLayout(DockLayout layout);
 
 ## 매개변수
 
-[DockLayout](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-DockLayout-%EA%B5%AC%EC%A1%B0%EC%B2%B4) layout
+DockLayout layout
 
 : 도킹 레이아웃의 영역입니다.
 
