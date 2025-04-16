@@ -35,31 +35,31 @@ DockLayout layout
 - 아래는 여러 EditorTool을 상속한 객체를 초기화해 초기 도킹 레이아웃을 지정하는 예시입니다.
     
     ```cpp
-    EditorHierarchyView::EditorHierarchyView()
+    EditorHierarchyTool::EditorHierarchyTool()
     {
         SetLabel("HierarchyView");
         SetInitialDockLayout(DockLayout::LEFT);
     }
     
-    EditorInspectorView::EditorInspectorView()
+    EditorInspectorTool::EditorInspectorTool()
     {
         SetLabel("InspectorView");
         SetInitialDockLayout(DockLayout::RIGHT);
     }
     
-    EditorSceneView::EditorSceneView()
+    EditorSceneTool::EditorSceneTool()
     {
         SetLabel("SceneView");
         SetInitialDockLayout(DockLayout::UP);
     }
     
-    EditorAssetBrowser::EditorAssetBrowser()
+    EditorAssetBrowserTool::EditorAssetBrowserTool()
     {
         SetLabel("AssetBrowser");
         SetInitialDockLayout(DockLayout::DOWN);
     }
     
-    EditorDebugView::EditorDebugView()
+    EditorDebugTool::EditorDebugTool()
     {
         SetLabel("Debug");
         SetDockLayout(DockLayout::DOWN);
