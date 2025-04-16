@@ -32,6 +32,7 @@
 
 ### Editor
 [Overview](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Overview)
+[Tutorial](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
 <details>
   <summary>EditorTool</summary>
   <ul>
