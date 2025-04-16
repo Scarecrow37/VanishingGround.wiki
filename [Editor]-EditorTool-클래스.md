@@ -6,8 +6,7 @@
 
 ## 메서드
 `EditorTool`에는 다음과 같은 메서드가 있습니다.
-> **Callback**
-> 
+
 | 메서드 | 설명 | 관련 문서 |
 | --- | --- | --- |
 | `OnPreFrame()` | GUI 프레임 시작 전 작업 수행 | [[EditorTool] `OnPreFrame` 메서드](%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41/%5BEditorTool%5D%20OnPreFrame%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d5c4d131829807b9315fa0a0726e6ef.md) |
