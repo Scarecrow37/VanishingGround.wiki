@@ -31,6 +31,7 @@
 ### Graphics
 
 ### Editor
+- [Overview](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Editor)
 <a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Editor">Overview</a>
 <details>
   <summary>EditorTool</summary>
