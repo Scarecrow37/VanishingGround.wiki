@@ -30,8 +30,8 @@
 
 ### Graphics
 
-## Editor
-[개요](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Overview)
+___
+### [Editor](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Overview)
 
 [시작 가이드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
 
