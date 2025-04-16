@@ -9,6 +9,6 @@
 
 [[Editor] IEditorObject 인터페이스]()
 
-[[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool)
+[[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool 클래스)
 
-[[Editor] EditorMenu 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu)
+[[Editor] EditorMenu 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu 클래스)
