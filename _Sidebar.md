@@ -32,6 +32,9 @@
   <ul>
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool">EditorTool</a></li>
   </ul>
+  <ul>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu">EditorMenu</a></li>
+  </ul>
 </details>
 
 ### Graphics
