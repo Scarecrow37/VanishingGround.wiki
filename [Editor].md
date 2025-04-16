@@ -1,5 +1,7 @@
 [[Notion Link]](https://absorbing-sole-136.notion.site/Editor-06f383a5a12740758ef1f846d234eb2c)
 
+## 설명
+
 해당 아키텍쳐는 ImGui를 활용하여 사용자를 위한 Gui를 손쉽게 구현하고 엔진과 동기화하기 위해 설계되었습니다.
 ![](https://absorbing-sole-136.notion.site/image/attachment%3A43d1f9e6-554e-44fb-a081-ed3dee98a019%3Aimage.png?table=block&id=1d6c4d13-1829-8025-a780-c81ce3f4e4c5&spaceId=77704db0-765d-4d32-9a39-c151d8eef7e1&width=1420&userId=&cache=v2)
 
