@@ -5,7 +5,7 @@
 
 ## OverView
 
-[[Editor] Tutorial](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
+[가이드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial)
 
 [[Editor] IEditorObject 인터페이스]()
 
