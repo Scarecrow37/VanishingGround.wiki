@@ -9,11 +9,11 @@
 
 | 메서드 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| `OnPreFrame()` | GUI 프레임 시작 전 작업 수행 | [[EditorTool] `OnPreFrame` 메서드](%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41/%5BEditorTool%5D%20OnPreFrame%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d5c4d131829807b9315fa0a0726e6ef.md) |
-| `OnFrame()` | GUI 요소 렌더링 작업 수행 | [[EditorTool] `OnFrame` 메서드](%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41/%5BEditorTool%5D%20OnFrame%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d5c4d1318298058a484f9c2c7f6f257.md) |
-| `OnPostFrame()` | GUI 프레임 종료 후 작업 수행 | [[EditorTool] `OnPostFrame` 메서드](%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41/%5BEditorTool%5D%20OnPostFrame%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d5c4d131829807fb747e5f0d630dd22.md) |
-| `OnFocus()` | GUI 창이 활성화된 상태일 때의 동작 수행 | [[EditorTool] `OnFocus` 메서드](%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41/%5BEditorTool%5D%20OnFocus%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d5c4d131829806096bffe7a4f43c22e.md) |
-| `OnPopup()` | 팝업 컨텍스트 메뉴 렌더링 작업 수행 | [[EditorTool] `OnPopup` 메서드](%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41/%5BEditorTool%5D%20OnPopup%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d5c4d13182980139bbdd727f4184d85.md) |
+| `OnPreFrame()` | GUI 프레임 시작 전 작업 수행 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnFrame()` | GUI 요소 렌더링 작업 수행 | [[EditorTool] `OnFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnPostFrame()` | GUI 프레임 종료 후 작업 수행 | [[EditorTool] `OnPostFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPostFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnFocus()` | GUI 창이 활성화된 상태일 때의 동작 수행 | [[EditorTool] `OnFocus` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFocus-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnPopup()` | 팝업 컨텍스트 메뉴 렌더링 작업 수행 | [[EditorTool] `OnPopup` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPopup-%EB%A9%94%EC%84%9C%EB%93%9C) |
 
 > **Etc.**
 > 
