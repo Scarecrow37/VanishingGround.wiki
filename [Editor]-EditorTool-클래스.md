@@ -28,4 +28,4 @@
 
 `EditorTool` 을 상속한 Gui클래스는 `ImGui::Begin` 와 `ImGui::End`를 통해 프레임을 열고 닫습니다.
 
-ImGuiWindowFlags를 통해 플래그를 바꿀 수 있도록 지원하지만, 기본적으로 ImGuiWindowFlags_NoCollapse가 활성화 되어있습니다.
+[ImGuiWindowFlags](https://oprypin.github.io/crystal-imgui/ImGui/ImGuiWindowFlags.html)를 통해 플래그를 바꿀 수 있도록 지원하지만, ImGuiWindowFlags_NoCollapse플래그는 독립적으로 항상 활성화 되어있습니다.
