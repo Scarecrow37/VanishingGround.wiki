@@ -37,7 +37,7 @@
 <details>
   <summary>EditorTool</summary>
   <ul>
-     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4">EditorTool 클래</a></li>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4">EditorTool 클래스</a></li>
   </ul>
 </details>
 
