@@ -27,6 +27,9 @@
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-GameObject">GameObject</a></li>
   </ul>
 </details>
+
+### Graphics
+### Editor
 <details>
   <summary>Editor</summary>
   <ul>
@@ -36,9 +39,6 @@
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu">EditorMenu</a></li>
   </ul>
 </details>
-
-### Graphics
-### Editor
 
 ## [Rule](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Home)
 ### [Conventions](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Conventions)
