@@ -1,5 +1,6 @@
 ## API Document
-<h2>🛠️ Editor</h2>
+<summary>Editor</summary>
+
 <details>
   <summary>Diagram</summary>
   <ul>
