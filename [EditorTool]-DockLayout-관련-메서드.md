@@ -1,0 +1,123 @@
+# EditorTool::SetDockLayout 메서드
+
+---
+
+## 구문
+
+```cpp
+void SetDockLayout(DockLayout layout);
+```
+
+---
+
+## 매개변수
+
+DockLayout layout
+
+: 도킹 레이아웃의 영역입니다.
+
+---
+
+## 반환 값
+
+해당 메서드는 반환 값이 없습니다.
+
+---
+
+## 설명
+
+`SetDockLayout`는 해당 Gui의 초기 도킹 레이아웃 영역을 지정합니다.
+
+해당 함수는 첫 `OnStartGui`함수가 호출되기 전에 호출해야 정상적으로 작동합니다. `OnStartGui`함수가 호출된 후 지정할 시, 값은 바뀌지만 레이아웃이 적용되지 않은 상태로 출력합니다.
+
+이미 ini파일에 저장이 된 후는, 해당 함수의 호출이 의미가 없습니다.
+사용 예시
+
+---
+
+- 아래는 여러 EditorTool을 상속한 객체를 초기화해 초기 도킹 레이아웃을 지정하는 예시입니다.
+    
+    ```cpp
+    EditorHierarchyView::EditorHierarchyView()
+    {
+        SetLabel("HierarchyView");
+        SetInitialDockLayout(DockLayout::LEFT);
+    }
+    
+    EditorInspectorView::EditorInspectorView()
+    {
+        SetLabel("InspectorView");
+        SetInitialDockLayout(DockLayout::RIGHT);
+    }
+    
+    EditorSceneView::EditorSceneView()
+    {
+        SetLabel("SceneView");
+        SetInitialDockLayout(DockLayout::UP);
+    }
+    
+    EditorAssetBrowser::EditorAssetBrowser()
+    {
+        SetLabel("AssetBrowser");
+        SetInitialDockLayout(DockLayout::DOWN);
+    }
+    
+    EditorDebugView::EditorDebugView()
+    {
+        SetLabel("Debug");
+        SetDockLayout(DockLayout::DOWN);
+    }
+    ```
+    
+    ![image.png](%5BEditorTool%5D%20DockLayout%20%E1%84%80%E1%85%AA%E1%86%AB%E1%84%85%E1%85%A7%E1%86%AB%20%E1%84%86%E1%85%A6%E1%84%89%E1%85%A5%E1%84%83%E1%85%B3%201d6c4d13182980409207f10764151e81/image.png)
+    
+
+---
+
+## 관련 문서
+
+[[Editor] EditorTool 클래스](../%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41.md)
+
+[[Editor] DockLayout 구조체](https://www.notion.so/Editor-DockLayout-1d6c4d131829800db201cc52eef6cc9a?pvs=21)
+
+---
+
+# EditorTool::GetDockLayout 메서드
+
+---
+
+## 구문
+
+```cpp
+DockLayout GetDockLayout();
+```
+
+---
+
+## 매개변수
+
+해당 메서드는 매개변수가 없습니다.
+
+---
+
+## 반환 값
+
+[DockLayout](https://www.notion.so/Editor-DockLayout-1d6c4d131829800db201cc52eef6cc9a?pvs=21) 
+
+: 해당 객체의 도킹 레이아웃 영역입니다.
+
+---
+
+## 설명
+
+`GetDockLayout`는 `SetDockLayout`으로 설정한 도킹 레이아웃 영역을 가져옵니다.
+
+에디터에서 임의로 도킹 영역을 설정해도 반환 값은 `SetDockLayout`에서 설정한 값을 반환하니 주의해야합니다.
+
+---
+
+## 사용 예시
+
+---
+
+## 관련 문서
