@@ -6,7 +6,7 @@
 ## 구문
 
 ```cpp
-void SetDockLayout(DockLayout layout);
+void SetDockLayout([`DockLayout`](https://www.notion.so/Editor-DockLayout-1d6c4d131829800db201cc52eef6cc9a?pvs=21) layout);
 ```
 
 
