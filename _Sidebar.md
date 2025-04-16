@@ -31,6 +31,7 @@
 ### Graphics
 
 <body>
+<div class="editor-section">
 <summary>Editor</summary>
 <a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Editor">Overview</a>
 <details>
@@ -44,8 +45,9 @@
   <ul>
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu">EditorMenu</a></li>
   </ul>
-</body>
 </details>
+ </div>
+</body>
 
 ## [Rule](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Home)
 ### [Conventions](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Conventions)
