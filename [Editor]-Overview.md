@@ -1,1 +1,1 @@
-[Notion Link:](https://www.notion.so/Editor-06f383a5a12740758ef1f846d234eb2c)
+[Notion](https://www.notion.so/Editor-06f383a5a12740758ef1f846d234eb2c)
