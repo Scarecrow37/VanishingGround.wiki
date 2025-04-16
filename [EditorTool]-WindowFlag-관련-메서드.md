@@ -1,14 +1,14 @@
 [[Notion Link]](https://absorbing-sole-136.notion.site/EditorTool-WindowFlag-1d6c4d1318298055b21eec4ec3c90ca6)
 
-`EditorTool`은 ImGuiWindowFlags_NoCollapse플래그가 독립적으로 항상 활성화 되어있습니다. 
+`EditorTool`은 `ImGuiWindowFlags_NoCollapse`플래그가 독립적으로 항상 활성화 되어있습니다. 
 
-따라서 사용자가 설정한 값이 ImGuiWindowFlags_None이어도 항상 ImGuiWindowFlags_NoCollapse은 플래그로서 항상 작동 중입니다.
+따라서 사용자가 설정한 값이 `ImGuiWindowFlags_None`이어도 항상 `ImGuiWindowFlags_NoCollapse`은 플래그로서 항상 작동 중입니다.
 
 ***
 
 # EditorTool::SetWindowFlag 메서드
 
-해당 객체의 WindowFlag를 설정합니다.
+해당 객체의 [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/)를 설정합니다.
 
 
 ## 구문
@@ -20,9 +20,9 @@ void SetWindowFlag(ImGuiWindowFlags flag);
 
 ## 매개변수
 
-ImGuiWindowFlags flag
+`ImGuiWindowFlags` flag
 
-: ImGui Window 플래그입니다.
+: [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/) 플래그입니다.
 
 
 ## 반환 값
@@ -40,7 +40,7 @@ ImGuiWindowFlags flag
 
 # EditorTool::AddWindowFlag 메서드
 
-해당 객체의 WindowFlag를 추가합니다.
+해당 객체의 [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/)를 추가합니다.
 
 
 ## 구문
@@ -52,9 +52,9 @@ void AddWindowFlag(ImGuiWindowFlags flag);
 
 ## 매개변수
 
-ImGuiWindowFlags flag
+`ImGuiWindowFlags` flag
 
-: ImGui Window 플래그입니다.
+: [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/) 플래그입니다.
 
 
 ## 반환 값
@@ -74,7 +74,7 @@ ImGuiWindowFlags flag
 
 # EditorTool::GetWindowFlag메서드
 
-해당 객체의 WindowFlag를 가져옵니다.
+해당 객체의 [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/)를 가져옵니다.
 
 
 ## 구문
@@ -91,7 +91,7 @@ ImGuiWindowFlags GetWindowFlag();
 
 ## 반환 값
 
-ImGuiWindowFlags
+`ImGuiWindowFlags`
 
 : 해당 객체의 ImGui Window 플래그입니다.
 
@@ -106,3 +106,5 @@ ImGuiWindowFlags
 
 
 # 관련 문서
+
+[[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4)
