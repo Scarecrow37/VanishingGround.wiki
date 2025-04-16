@@ -1,4 +1,4 @@
-## [[Notion Link]](https://absorbing-sole-136.notion.site/EditorTool-DockLayout-1d6c4d13182980409207f10764151e81)
+[[Notion Link]](https://absorbing-sole-136.notion.site/EditorTool-DockLayout-1d6c4d13182980409207f10764151e81)
 
 # EditorTool::SetDockLayout 메서드
 
