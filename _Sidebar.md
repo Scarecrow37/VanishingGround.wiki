@@ -1,6 +1,4 @@
 ## API Document
-<summary>Editor</summary>
-
 <details>
   <summary>Diagram</summary>
   <ul>
@@ -32,7 +30,7 @@
 ### Graphics
 
 <details>
-### Editor
+<summary>Editor</summary>
 <a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Editor">Overview</a>
 <details>
   <summary>EditorTool</summary>
