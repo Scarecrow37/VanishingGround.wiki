@@ -111,9 +111,9 @@
 [TEST] 테스트 코드 수정에 대한 풀 리퀘스트
 ```
 
-```markdown
-## 🎯 반영 브랜치
-feature/feature_name -> develop
+```markdown## 
+🎯 반영 브랜치
+develop <- feature/VG-/feature_name
 
 ---
 
