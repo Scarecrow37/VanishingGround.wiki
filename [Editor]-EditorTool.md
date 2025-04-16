@@ -1,3 +1,6 @@
+# [Editor] EditorTool 클래스
+
+# 📘 `EditorTool`
 ---
 
 `EditorTool`은 지정된 도킹 레이아웃에 도킹이 가능한 에디터 툴 Gui를 Engine에 출력하기 위한 기본 클래스입니다.
