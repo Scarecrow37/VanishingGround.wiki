@@ -12,7 +12,7 @@ void SetDockLayout(DockLayout layout);
 
 ## 매개변수
 
-DockLayout layout
+[DockLayout](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-DockLayout-%EA%B5%AC%EC%A1%B0%EC%B2%B4) layout
 
 : 도킹 레이아웃의 영역입니다.
 
@@ -28,7 +28,7 @@ DockLayout layout
 
 해당 함수는 첫 `OnStartGui`함수가 호출되기 전에 호출해야 정상적으로 작동합니다. `OnStartGui`함수가 호출된 후 지정할 시, 값은 바뀌지만 레이아웃이 적용되지 않은 상태로 출력합니다.
 
-이미 ini파일에 저장이 된 후는, 해당 함수의 호출이 의미가 없습니다.
+이미 프로그램을 한 번 이상 실행하여 ini파일이 저장이 된 상태라면, 해당 함수의 호출이 의미가 없습니다.
 
 ## 사용 예시
 
@@ -70,9 +70,9 @@ DockLayout layout
 
 ## 관련 문서
 
-[[Editor] EditorTool 클래스](../%5BEditor%5D%20EditorTool%20%E1%84%8F%E1%85%B3%E1%86%AF%E1%84%85%E1%85%A2%E1%84%89%E1%85%B3%201d4c4d131829804c8669dccfb727dc41.md)
+[[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-%ED%81%B4%EB%9E%98%EC%8A%A4)
 
-[[Editor] DockLayout 구조체](https://www.notion.so/Editor-DockLayout-1d6c4d131829800db201cc52eef6cc9a?pvs=21)
+[[Editor] DockLayout 구조체](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-DockLayout-%EA%B5%AC%EC%A1%B0%EC%B2%B4)
 
 
 ***
