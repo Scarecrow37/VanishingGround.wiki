@@ -26,7 +26,7 @@ virtual void OnPopup();
 
 DockNode의 탭에 마우스 오른쪽 버튼을 통해 생기는 팝업에 커스텀 기능을 추가할 수 있습니다.
 
-모든 ~EditorTool`의 팝업 컨텍스트에는 `Close`와 `Lock`기능이 기본 제공됩니다.
+모든 `EditorTool`의 팝업 컨텍스트에는 `Close`와 `Lock`기능이 기본 제공됩니다.
 
 ![image](https://github.com/user-attachments/assets/4a793064-b4ad-4eda-ad75-58d0396263bc)
 
