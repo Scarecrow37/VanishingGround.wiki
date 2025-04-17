@@ -10,6 +10,12 @@
 
 `EditorTool`은 **도킹 레이아웃**, **멀티 윈도우 프로세스** 등의 기능을 지원하고, **각종 이벤트 콜백 함수**를 override할 수 있습니다.
 
+## 구문
+```cpp
+class EditorTool : public EditorGui
+```
+EditorTool 클래스는 [EditorGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-%ED%81%B4%EB%9E%98%EC%8A%A4) 클래스를 상속받아 만들어졌습니다.
+
 ## 메서드
 
 `EditorTool`에는 다음과 같은 메서드가 있습니다.
