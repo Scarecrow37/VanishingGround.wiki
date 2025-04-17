@@ -8,20 +8,15 @@
 
 에디터의 **Gui Menu**는 이 클래스를 상속받아 구현하고 등록해야 정상적으로 작동합니다.
 
-
-모든 에디터 툴은 이 클래스를 상속받아 구현되며, 메뉴의 그룹화
+`EditorMenu`는 경로 기반의 계층구조를 지원하며, 같은 계층에서의 **그룹화**, **정렬 순서**등을 조정 할 수 있습니다.
 
 ## 메서드
 
-`EditorTool`에는 다음과 같은 메서드가 있습니다.
+`EditorMenu`에는 다음과 같은 메서드가 있습니다.
 
 | 메서드 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| `OnPreFrame()` | GUI 프레임 시작 전 작업 수행 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnFrame()` | GUI 요소 렌더링 작업 수행 | [[EditorTool] `OnFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnPostFrame()` | GUI 프레임 종료 후 작업 수행 | [[EditorTool] `OnPostFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPostFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnFocus()` | GUI 창이 활성화된 상태일 때의 동작 수행 | [[EditorTool] `OnFocus` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFocus-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnPopup()` | 팝업 컨텍스트 메뉴 렌더링 작업 수행 | [[EditorTool] `OnPopup` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPopup-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnMenu()` | GUI 프레임 시작 전 작업 수행 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
 
 > **Etc.**
 > 
