@@ -19,6 +19,8 @@ Gui는 정해진 생명주기에 따라 동작합니다.
 
 [[Editor] IEditorObject 인터페이스]()
 
+[[Editor] EditorGui 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-클래스)
+
 [[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-클래스)
 
 [[Editor] EditorMenu 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu-클래스)
