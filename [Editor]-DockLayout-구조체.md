@@ -18,3 +18,4 @@ enum class DockLayout
 
 ## 설명
 
+도킹 지정 영역에 대한 상수 값입니다.
