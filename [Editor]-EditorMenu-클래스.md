@@ -16,7 +16,10 @@
 
 | 메서드 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| `OnMenu()` | GUI 프레임 시작 전 작업 수행 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnStartGui()` | ImGui 장치 초기화 직후에 호출  | [Gui 생명주기 - OnStartGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle) |
+| `OnEndGui()` | ImGui 장치 소멸 직전에 호출  | [Gui 생명주기 - OnEndGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle) |
+| `OnTickGui()` | 활성화 여부와 상관 없이 매 틱마다 호출  | [Gui 생명주기 - OnTickGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle) |
+| `OnMenu()` | 상위 메뉴가 열려있을 때 호출 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
 
 > **Etc.**
 > 
