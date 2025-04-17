@@ -16,11 +16,11 @@
 
 | 메서드 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| `OnPreFrame()` | GUI 프레임 시작 전 작업 수행 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnFrame()` | GUI 요소 렌더링 작업 수행 | [[EditorTool] `OnFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnPostFrame()` | GUI 프레임 종료 후 작업 수행 | [[EditorTool] `OnPostFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPostFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnFocus()` | GUI 창이 활성화된 상태일 때의 동작 수행 | [[EditorTool] `OnFocus` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFocus-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnPopup()` | 팝업 컨텍스트 메뉴 렌더링 작업 수행 | [[EditorTool] `OnPopup` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPopup-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnPreFrame()` | `ImGui::Begin` 직전에 호출 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnFrame()` | `ImGui::Begin`과 `ImGui::End`사이에 호출 | [[EditorTool] `OnFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnPostFrame()` | `ImGui::End` 직후에 호출 | [[EditorTool] `OnPostFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPostFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnFocus()` | Gui 창이 활성화된 상태일 때 호 | [[EditorTool] `OnFocus` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnFocus-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnPopup()` | Popup 메뉴 열렸을 때 호출 | [[EditorTool] `OnPopup` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPopup-%EB%A9%94%EC%84%9C%EB%93%9C) |
 
 > **Etc.**
 > 
