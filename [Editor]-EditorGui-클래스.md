@@ -28,7 +28,7 @@ class EditorGui
 
 ## 설명
 
-`EditorGui`클래스는 순수가상함수로 이루어져 절대 단독으로 쓰이지 못합니다.
+`EditorGui`클래스는 순수 가상 함수로 이루어져 단독으로 쓰이지 못하고 상속하여 사용합니다. (참고: [[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-클래스), [[Editor] EditorMenu 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorMenu-클래스))
 
 일반적으로 `EditorGui`를 상속한 모든 관련 객체는 EditorModule이 관리하며 엔진에 동기적으로 업데이트 시켜줍니다.
 
