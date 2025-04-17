@@ -22,9 +22,9 @@ class EditorGui
 >
 [[EditorGui] Label 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-Label#%EA%B4%80%EB%A0%A8-%EB%A9%94%EC%84%9C%EB%93%9C)
 
-[[EditorGui] Visible 관련 메서드]()
+[[EditorGui] Visible 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-Visible#editormenusetvisible-%EB%A9%94%EC%84%9C%EB%93%9C)
 
-[[EditorGui] CallOrder 관련 메서드]()
+[[EditorGui] CallOrder 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-CallOrder#editormenusetcallorder-%EB%A9%94%EC%84%9C%EB%93%9C)
 
 ## 설명
 
