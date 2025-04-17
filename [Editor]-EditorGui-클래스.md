@@ -14,9 +14,9 @@ class EditorGui
 
 | 메서드 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| `OnStartGui()` | ImGui 장치 초기화 직후에 호출  | [[EditorGui] OnStartGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnStartGui-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnEndGui()` | ImGui 장치 소멸 직전에 호출  | [[EditorGui] OnEndGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnEndGui-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnTickGui()` | 활성화 여부와 상관 없이 매 틱마다 호출  | [[EditorGui] OnTickGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnTickGui) |
+| `OnStartGui()` | ImGui 장치 초기화 직후에 호출  | [[EditorGui] OnStartGui 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnStartGui-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnEndGui()` | ImGui 장치 소멸 직전에 호출  | [[EditorGui] OnEndGui 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnEndGui-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnTickGui()` | 활성화 여부와 상관 없이 매 틱마다 호출  | [[EditorGui] OnTickGui 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnTickGui) |
 
 > **Etc.**
 >
@@ -38,11 +38,11 @@ class EditorGui
 
 [[Editor] EditorTool 클래스](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorTool-클래스)
 
-[[EditorGui] OnStartGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnStartGui-%EB%A9%94%EC%84%9C%EB%93%9C)
+[[EditorGui] OnStartGui 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnStartGui-%EB%A9%94%EC%84%9C%EB%93%9C)
 
-[[EditorGui] OnEndGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnEndGui-%EB%A9%94%EC%84%9C%EB%93%9C)
+[[EditorGui] OnEndGui 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnEndGui-%EB%A9%94%EC%84%9C%EB%93%9C)
 
-[[EditorGui] OnTickGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnTickGui) 
+[[EditorGui] OnTickGui 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnTickGui) 
 
 [[EditorGui] Label](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-Label)
 
