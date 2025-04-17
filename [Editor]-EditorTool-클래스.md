@@ -1,3 +1,5 @@
+[[Notion Link]](https://absorbing-sole-136.notion.site/Editor-EditorTool-1d4c4d131829804c8669dccfb727dc41)
+
 ## 소개
 
 `EditorTool`은 지정된 도킹 레이아웃에 도킹이 가능한 에디터 툴 Gui를 Engine에 출력하기 위한 기본 클래스입니다.
