@@ -14,7 +14,7 @@
 ```cpp
 class EditorMenu : public EditorGui
 ```
-EditorMenu 클래스는 [[Editor] EditorGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-%ED%81%B4%EB%9E%98%EC%8A%A4) 클래스를 상속받아 만들어졌습니다.
+EditorMenu 클래스는 [EditorGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-%ED%81%B4%EB%9E%98%EC%8A%A4) 클래스를 상속받아 만들어졌습니다.
 
 ## 메서드
 
