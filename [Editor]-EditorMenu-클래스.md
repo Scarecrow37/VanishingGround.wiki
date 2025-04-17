@@ -12,7 +12,7 @@
 
 ## 구문
 ```cpp
-class EditorMenu : public EditorGui
+class EditorMenu
 ```
 EditorMenu 클래스는 [EditorGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-%ED%81%B4%EB%9E%98%EC%8A%A4) 클래스를 상속받아 만들어졌습니다.
 
@@ -22,9 +22,6 @@ EditorMenu 클래스는 [EditorGui](https://github.com/Scarecrow37/VanishingGrou
 
 | 메서드 | 설명 | 관련 문서 |
 | --- | --- | --- |
-| `OnStartGui()` | ImGui 장치 초기화 직후에 호출  | [Gui 생명주기 - OnStartGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle) |
-| `OnEndGui()` | ImGui 장치 소멸 직전에 호출  | [Gui 생명주기 - OnEndGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle) |
-| `OnTickGui()` | 활성화 여부와 상관 없이 매 틱마다 호출  | [Gui 생명주기 - OnTickGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle) |
 | `OnMenu()` | 상위 메뉴가 열려있을 때 호출 | [[EditorTool] `OnPreFrame` 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-OnPreFrame-%EB%A9%94%EC%84%9C%EB%93%9C) |
 
 > **Etc.**
@@ -33,9 +30,7 @@ EditorMenu 클래스는 [EditorGui](https://github.com/Scarecrow37/VanishingGrou
 
 [[EditorMenu] Active 관련 메서드]()
 
-[[EditorMenu] 관련 메서드]()
-
-그 외에는 [[Editor] EditorGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-%ED%81%B4%EB%9E%98%EC%8A%A4) 클래스를 참고하면 됩니다.
+그 외 항목은 [EditorGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-%ED%81%B4%EB%9E%98%EC%8A%A4) 클래스를 참고하면 됩니다.
 
 ## 설명
 
