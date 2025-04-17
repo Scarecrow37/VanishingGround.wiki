@@ -30,8 +30,8 @@
 
 `EditorTool`은 에디터 내의 메인 도킹 영역에서 `ImGui::Begin` 와 `ImGui::End`를 통해 프레임을 열고 닫습니다.
 
-`EditorTool`을 상속하여 사용자가 클래스를 만들었다면 EditorModule에게 등록 요청을 해야 합니다.
+`EditorTool`을 상속하여 사용자가 클래스를 만들었다면 [EditorModule]()에게 등록 요청을 해야 합니다.
 
-정상적으로 등록이 되었다면 [Gui 생명주기](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle)에 맞춰서 객체가 업데이트 됩니다.
+해당 객체가 정상적으로 등록이 되었다면 [Gui 생명주기](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D#gui-%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0lifecycle)에 맞춰서 객체가 업데이트 됩니다.
 
 [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/)를 통해 플래그를 바꿀 수 있도록 지원하지만, `ImGuiWindowFlags_NoCollapse`플래그는 독립적으로 항상 활성화 되어있습니다.
