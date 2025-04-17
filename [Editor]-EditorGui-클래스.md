@@ -20,7 +20,7 @@ class EditorGui
 
 > **Etc.**
 >
-[[EditorGui] Label 관련 메서드]()
+[[EditorGui] Label 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-Label#%EB%A9%94%EC%84%9C%EB%93%9C)
 
 [[EditorGui] Visible 관련 메서드]()
 
