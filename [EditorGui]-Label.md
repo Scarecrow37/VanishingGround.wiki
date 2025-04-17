@@ -43,7 +43,7 @@ void SetLabel(std::string_view label);
 ![image](https://github.com/user-attachments/assets/83c90768-5e4f-4b87-a13c-8c3a5310ea27)
 ![image](https://github.com/user-attachments/assets/6c52bb60-1c59-4e44-a4d5-fdc5b187c03b)
 
-아래 사진은 'EditorTool`에서의 `Label`을 통해 탭 이름을 지정한 예시입니다.
+아래 사진은 `EditorTool`에서의 `Label`을 통해 탭 이름을 지정한 예시입니다.
 
 ![image](https://github.com/user-attachments/assets/4b0c4aea-79fa-45c1-a098-a5c60295b7a0)
 
