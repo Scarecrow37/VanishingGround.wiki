@@ -10,6 +10,9 @@
 
 `EditorMenu`는 경로 기반의 계층구조를 지원하며, 같은 계층에서의 **그룹화**, **정렬 순서**등을 조정 할 수 있습니다.
 
+## 구문
+`class EditorMenu : public EditorGui`
+
 ## 메서드
 
 `EditorMenu`에는 다음과 같은 메서드가 있습니다.
