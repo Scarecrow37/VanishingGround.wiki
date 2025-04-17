@@ -23,14 +23,11 @@
 
 > **Etc.**
 > 
-[[EditorTool] DockLayout 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-DockLayout-%EA%B4%80%EB%A0%A8-%EB%A9%94%EC%84%9C%EB%93%9C)
 
-[[EditorTool] WindowFlag 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-WindowFlag-%EA%B4%80%EB%A0%A8-%EB%A9%94%EC%84%9C%EB%93%9C)
 
-[[EditorTool] Lock 관련 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorTool%5D-Lock-%EA%B4%80%EB%A0%A8-%EB%A9%94%EC%84%9C%EB%93%9C)
 
 ## 설명
 
-`EditorTool` 을 상속한 Gui클래스는 `ImGui::DockSpace`의 내부에서 `ImGui::Begin` 와 `ImGui::End`를 통해 프레임을 열고 닫습니다.
+`EditorTool`을 상속한 Gui클래스는 `ImGui::DockSpace`의 내부에서 `ImGui::Begin` 와 `ImGui::End`를 통해 프레임을 열고 닫습니다.
 
 [ImGuiWindowFlags](https://pixtur.github.io/mkdocs-for-imgui/site/api-imgui/Flags---Enumerations/)를 통해 플래그를 바꿀 수 있도록 지원하지만, `ImGuiWindowFlags_NoCollapse`플래그는 독립적으로 항상 활성화 되어있습니다.
