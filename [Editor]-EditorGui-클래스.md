@@ -34,6 +34,12 @@ class EditorGui
 
 ## 관련 문서
 
+[[EditorGui] OnStartGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnStartGui-%EB%A9%94%EC%84%9C%EB%93%9C)
+
+[[EditorGui] OnEndGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnEndGui-%EB%A9%94%EC%84%9C%EB%93%9C)
+
+[[EditorGui] OnTickGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-OnTickGui) 
+
 [[EditorGui] Label](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-Label)
 
 [[EditorGui] Visible](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditorGui%5D-Visible)
