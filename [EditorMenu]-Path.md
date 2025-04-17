@@ -7,9 +7,9 @@
 
 # 관련 메서드
 
-# EditorMenu::SetPath 메서드
+## EditorMenu::SetPath 메서드
 
-## 구문
+### 구문
 
 ```cpp
 void SetWindowFlag(ImGuiWindowFlags flag);
