@@ -27,6 +27,7 @@
 [[EditorMenu] Active 관련 메서드]()
 [[EditorMenu] 관련 메서드]()
 
+그 외에는 [[Editor] EditorGui](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-EditorGui-%ED%81%B4%EB%9E%98%EC%8A%A4) 클래스를 참고하면 됩니다.
 
 ## 설명
 
