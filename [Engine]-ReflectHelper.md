@@ -20,7 +20,6 @@ vcpkg install reflectcpp
 
 또한, 저희는 yaml형식을 사용하기 때문에 Reflect-cpp에서 추가적인 vcpkg 설치를 요구합니다.
 ```cpp
-vcpkg install yaml-cpp
 vcpkg install reflectcpp[yaml]
 ```
 
