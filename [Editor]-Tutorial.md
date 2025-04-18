@@ -107,6 +107,47 @@ _editorManager->RegisterEditorObject<MySampleEditorTool>();
 
 ![image](https://github.com/user-attachments/assets/fbc639b8-dfa5-4942-80e3-8f3b6fcb935c)
 
+## 4. 내부 동작 구현
 
+클래스에 `OnFrame`함수와 `OnPopup`을 추가하고 구현합니다.
+
+```cpp
+// MySampleEditorTool.h
+class MySampleEditorTool : public EditorTool
+{
+public:
+    MySampleEditorTool();
+    virtual ~MySampleEditorTool();
+
+public:
+    /* Begin 호출 시 호출 */
+    virtual void OnFrame();
+
+    /* PopUp창 호출 성공 시 호출 */
+    virtual void OnPopup();
+};
+
+// MySampleEditorTool.cpp
+void MySampleEditorTool::OnFrame() 
+{
+    ImGuiHelper::TooltipMarker("MySampleTool");
+    ImGui::Text("Hello, World!");
+    ImGuiHelper::LoadingSpinner(10.0f, ImVec4(1.0f, 1.0f, 0.0f, 1.0f));
+}
+
+void MySampleEditorTool::OnPopup() 
+{
+    if (ImGui::MenuItem("Sample1"))
+    {
+        UmEngineLogger.Log(LogLevel::LEVEL_DEBUG, "Clicked Sample1");
+    }
+    if (ImGui::MenuItem("Sample2"))
+    {
+        UmEngineLogger.Log(LogLevel::LEVEL_DEBUG, "Clicked Sample2");
+    }
+}
+```
+
+![녹음 2025-04-18 130009](https://github.com/user-attachments/assets/46a2e53c-b2c6-4d07-b5dc-6f96587f20ca)
 
 # `EditorMenu`생성
