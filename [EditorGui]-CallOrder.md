@@ -8,6 +8,8 @@ EditorModule은 내부에서 CallOrder값을 통해 Gui컨테이너가 종류별
 
 또한 `EditorMenu`Gui도 `CallOrder`를 통해 그룹 내에서 정렬됩니다.
 
+모든 객체의 CallOrder의 기본 값은 0입니다.
+
 # 관련 메서드
 
 ## EditorMenu::SetCallOrder 메서드
