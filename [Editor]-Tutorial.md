@@ -49,7 +49,7 @@ MySampleEditorTool::MySampleEditorTool()
 
 `DockLayout`: DockLayout::RIGHT
 
-`CallOrder`: 0 (0이면 생략 가능)
+`CallOrder`: 0 
 
 `WindowFlag`: ImGuiWindowFlags_None (ImGuiWindowFlags_None이면 생략 가능)
 
@@ -85,7 +85,7 @@ MySampleEditorTool::MySampleEditorTool()
 
 `Size`: 500, 300
 
-`Position`: 300, 100  (0이면 생략 가능)
+`Position`: 300, 100 
 
 `WindowFlag`: ImGuiWindowFlags_None (ImGuiWindowFlags_None이면 생략 가능)
 
