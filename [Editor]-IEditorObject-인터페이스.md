@@ -18,7 +18,7 @@ class IEditorObject
 | --- | --- | --- |
 | `OnInspectorEnter()` | `InspectorTool`에 포커스 상태가 된 직후 1회 호출 | [[IEditorObject] OnInspectorEnter 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BIEditorObject%5D-OnInspectorEnter-%EB%A9%94%EC%84%9C%EB%93%9C) |
 | `OnInspectorStay()` | `InspectorTool`에 포커스 상태일 때 매 틱 호출  | [[IEditorObject] OnInspectorStay 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BIEditorObject%5D-OnInspectorStay-%EB%A9%94%EC%84%9C%EB%93%9C) |
-| `OnInspectorExit()` | `InspectorTool`에 포커스 상태가 해제된 후 1회 호출  | [[IEditorObject] OnInspectorExit 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BIEditorObject%5D-OnDrawInspector-%EB%A9%94%EC%84%9C%EB%93%9C) |
+| `OnInspectorExit()` | `InspectorTool`에 포커스 상태가 해제된 직후 1회 호출  | [[IEditorObject] OnInspectorExit 메서드](https://github.com/Scarecrow37/VanishingGround/wiki/%5BIEditorObject%5D-OnDrawInspector-%EB%A9%94%EC%84%9C%EB%93%9C) |
 
 ## 설명
 
