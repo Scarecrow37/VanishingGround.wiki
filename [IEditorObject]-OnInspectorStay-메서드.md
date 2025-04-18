@@ -1,7 +1,7 @@
 ## 구문
 
 ```cpp
-virtual void OnDrawInspector();
+virtual void OnInspectorStay();
 ```
 
 
