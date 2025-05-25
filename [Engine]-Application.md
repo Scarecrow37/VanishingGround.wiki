@@ -1,10 +1,10 @@
 # Notion Page
 [Application(Notion)](https://toothsome-diplodocus-209.notion.site/Application-1c7ce05559d580d0af82cd15fef03144?pvs=4)
 
-# Info
 # Application
 
 분류: ApplicationCore
+수정: 25-05-25
 
 # 목차
 
@@ -14,14 +14,189 @@
 
 윈도우 창의 생성, 엔진의 초기화 및 모듈단위의 클래스 관리, 메시지 펌프를 담당합니다.
 
+# virtual function
+
+### virtual void OnStartupComplete()
+
+애플리케이션의 Initialize 끝난 후 호출되는 함수입니다.
+
+엔진의 준비가 끝난 뒤 가장 처음으로 호출되는 가상함수입니다.
+
+```cpp
+void Application::Initialize(HINSTANCE hInstance)
+{
+    //로케일 설정
+    std::setlocale(LC_ALL, ".UTF-8");
+
+    //HINSTANCE 등록
+    _hInstance = hInstance;
+
+    //윈도우 생성
+    CreateWindowClient();
+
+    //모듈 초기화
+    InitModules();
+
+    //기본 메시지 핸들러 등록
+    MessageHandler handle(AppMessageHandler, 0);
+    AddMessageHandler(handle);
+
+    //게임 모드 체크
+    if constexpr (false == Application::IsEditor())
+    {
+        UmFileSystem.LoadGameDirectory();
+    }
+
+    //초기화 완료
+    OnStartupComplete();
+}
+```
+
+### virtual void OnShutdownComplete()
+
+애플리케이션의 UnInitialize 끝난 후 호출되는 함수입니다.
+
+애플리케이션의 Quit 요청 이후 모든 UnInitialize() 과정 이후 마지막으로 호출됩니다.
+
+클라이언트 최종 종료 직전에 호출되는 가상함수입니다.
+
+```cpp
+void Application::UnInitialize()
+{
+    //모듈 해제
+    UnInitModules();
+
+    //해제 완료
+    OnShutdownComplete();
+}
+```
+
+# public
+
+## struct MainEntry
+
+윈도우 진입점에서 Application을 실행하기 위한 MainEntry용 static 함수용 구조체 입니다.
+
+윈도우 진입점 외에서는 사용하지 않습니다.
+
+```cpp
+int APIENTRY wWinMain(
+    _In_ HINSTANCE hInstance,
+    _In_opt_ HINSTANCE hPrevInstance,
+    _In_ LPWSTR lpCmdLine,
+    _In_ int nCmdShow
+)
+{
+    UNREFERENCED_PARAMETER(hPrevInstance);
+    UNREFERENCED_PARAMETER(lpCmdLine);
+
+    GameApplication app;
+    Application::MainEntry::Initialize(hInstance); //Application을 초기화합니다
+    Application::MainEntry::Run();                 //Application루프를 실행합니다.
+    Application::MainEntry::UnInitialize();        //Application을 종료합니다.
+    return 0;
+}
+```
+
+## void Quit()
+
+에플리케이션 루프를 종료합니다. 
+
+WM_DESTROY 메시지가 요청되어도 이 함수가 호출됩니다.
+
+## bool IsQuit() const
+
+앱 종료 여부를 반환합니다. 
+
+컴포넌트에서는 OnApplicationQuit 함수를 호출하기 때문에 사용할 필요 없습니다.
+
+주로 모듈들이 필요하면 종료 여부를 확인 할 수 있습니다.
+
+## static constexpr bool IsEditor()
+
+에디터 빌드 여부를 반환해줍니다.
+
+## HINSTANCE GetHInstance() const
+
+현재 실행중인 클라이언트의 HINSTANCE를 반환합니다.
+
+## HWND GetHwnd() const
+
+현재 실행중인 클라이언트의 HWND를 반환합니다.
+
+## void AddMessageHandler(const MessageHandler& handle)
+
+메시지 핸들러를 등록합니다. Application에서 PeekMessage시 핸들러들에게메시지를 전달해줍니다.
+
+메시지 처리가 필요한 모듈들을 위한 함수입니다.
+
+## const SIZE& GetClientSize()
+
+클라이언트 실제 영역을 반환합니다.
+
 # 초기화
+
+엔진을 사용할 클라이언트 프로젝트에서 Application 클래스를 상속받아 클라이언트용 Application 클래스를 만들어야합니다.
+
+이후 생성자에서 protected 맴버들을 통해 윈도우 클라이언트의 스타일, 사이즈, 이름 등 초기 설정을 변경 할 수 있습니다.
+
+또한 AddModule 함수를 통해 모듈을 등록할 수 있습니다.
+
+```cpp
+#pragma once
+#include "UmFramework.h" //엔진 Framework 해더
+
+//GameApplication 클래스
+class GameApplication : public Application
+{
+public:
+    GameApplication();
+    virtual ~GameApplication() override;
+
+protected:
+    /*모듈 초기화 끝난 후 호출되는 함수*/
+    virtual void OnStartupComplete();
+    /*모듈 초기화 해제 끝난 후 호출되는 함수*/
+    virtual void OnShutdownComplete();
+};
+
+GameApplication::GameApplication()
+{
+		_winClassStyle = CS_HREDRAW | CS_VREDRAW; //윈도우 클래스 스타일
+		_winClassName = = L"MyApplicationClass";  //윈도우 클래스 구조체 이름
+		
+    _windowStyleEX = WS_POPUP;                //윈도우 클라이언트 스타일
+    _clientSize = { 1920, 1080 };             //윈도우 클라이언트 실제 영역
+    _windowName = L"Umreal Engine";           //윈도우 클라이언트 이름    
+    
+    if constexpr (Application::IsEditor())
+    {
+        _editorModule  = AddModule<EditorModule>(); //에디터 모듈 등록
+    }
+}
+
+GameApplication::~GameApplication()
+{
+
+}
+
+void GameApplication::OnStartupComplete() 
+{
+
+}
+
+void GameApplication::OnShutdownComplete() 
+{
+
+}
+```
 
 초기화 과정은 다음과 같습니다.
 
 1. WindowClient 생성
 2. 등록된 AppModule 초기화.
 
-HINSTANCE로 윈도우 클라이언트를 생성해 HWND를 설정합니다.
+생성자에서 설정한 맴버 값을 사용해 윈도우 클라이언트를 생성해 HWND를 생성합니다.
 
 이후 AddModule로 생성된 모듈들의 초기화 함수를 호출합니다.
 
