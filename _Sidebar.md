@@ -29,6 +29,9 @@
   <ul>
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-GameObject">GameObject</a></li>
   </ul>
+  <ul>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-Component">Component</a></li>
+  </ul>
 </details>
 
 ### Graphics
