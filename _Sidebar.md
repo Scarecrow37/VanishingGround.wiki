@@ -9,10 +9,13 @@
 <details>
   <summary>Engine Core</summary>
   <ul>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-Application">Application</a></li>
+  </ul>
+  <ul>
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-ComponentFactory">ComponentFactory</a></li>
   </ul>
   <ul>
-     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-Application">Application</a></li>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-GameObjectFactory">GameObjectFactory</a></li>
   </ul>
 </details>
 <details>
