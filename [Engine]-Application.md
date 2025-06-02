@@ -162,8 +162,8 @@ protected:
 
 GameApplication::GameApplication()
 {
-		_winClassStyle = CS_HREDRAW | CS_VREDRAW; //윈도우 클래스 스타일
-		_winClassName = = L"MyApplicationClass";  //윈도우 클래스 구조체 이름
+    _winClassStyle = CS_HREDRAW | CS_VREDRAW; //윈도우 클래스 스타일
+    _winClassName = = L"MyApplicationClass";  //윈도우 클래스 구조체 이름
 		
     _windowStyleEX = WS_POPUP;                //윈도우 클라이언트 스타일
     _clientSize = { 1920, 1080 };             //윈도우 클라이언트 실제 영역
