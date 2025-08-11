@@ -3,54 +3,76 @@
 
 # Application
 
-분류: ApplicationCore  
-수정: 25-05-25
+분류: ApplicationCore
+최종 편집 일시: 2025년 8월 11일 오후 3:35
 
-# 목차
+# 1. API 설명 (사용법)
 
-# Application
+## 개요
 
-윈도우 클라이언트를 추상화한 클래스입니다.
+`Application` 클래스는 윈도우 애플리케이션의 전체 생명주기를 관리하는 핵심 클래스입니다. 싱글턴 패턴으로 구현되어 있으며(`App` 포인터), 프로젝트의 메인 진입점(`MainEntry`)을 통해 엔진의 초기화, 메인 루프 실행, 리소스 정리 및 종료를 담당합니다.
 
-윈도우 창의 생성, 엔진의 초기화 및 모듈단위의 클래스 관리, 메시지 펌프를 담당합니다.
+이 클래스를 사용하는 프로젝트는 `Application`을 직접 생성하는 대신, `Application::MainEntry`의 static 함수들을 `WinMain`에서 호출해야 합니다.
 
-# virtual function
+## 주요 공개 API
+
+### 정적 멤버 및 구조체
+
+- **`static constexpr bool IsEditor()`**
+    - 현재 빌드가 에디터 모드인지 여부를 컴파일 타임에 반환합니다.
+- **`struct Application::MainEntry`**
+    - 애플리케이션의 메인 진입점을 제공하는 중첩 구조체입니다.
+    - `static void Initialize(HINSTANCE hInstance)`: 애플리케이션과 모든 모듈을 초기화합니다. `WinMain`의 시작 부분에서 호출해야 합니다.
+    - `static void Run()`: 애플리케이션의 메인 루프를 시작합니다. 메시지 처리, 게임 로직 업데이트, 렌더링이 수행됩니다.
+    - `static void UnInitialize()`: 애플리케이션 종료 시 모든 리소스를 정리합니다.
+
+### 멤버 함수
+
+- **`void Quit()`**
+    - 애플리케이션의 메인 루프를 종료하도록 `_isQuit` 플래그를 설정합니다.
+- **`bool IsQuit() const`**
+    - 애플리케이션이 종료 상태인지 여부를 반환합니다.
+- **`HINSTANCE GetHInstance() const`**
+    - 애플리케이션의 인스턴스 핸들(`HINSTANCE`)을 반환합니다.
+- **`HWND GetHwnd() const`**
+    - 메인 윈도우 핸들(`HWND`)을 반환합니다.
+- **`void AddMessageHandler(const MessageHandler& handle)`**
+    - 사용자 정의 Windows 메시지 핸들러를 등록합니다. 등록된 핸들러는 우선순위(`messageOrder`)에 따라 정렬되어 메시지를 처리합니다.
+- **`const SIZE& GetClientSize()`**
+    - 윈도우의 클라이언트 영역 크기를 반환합니다.
+
+### 사용 예시 (WinMain)
+
+```cpp
+int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
+                     _In_opt_ HINSTANCE hPrevInstance,
+                     _In_ LPWSTR    lpCmdLine,
+                     _In_ int       nCmdShow)
+{
+    // 사용자 정의 Application 클래스 생성
+    MyGameApplication app;
+
+    // 애플리케이션 초기화
+    Application::MainEntry::Initialize(hInstance);
+
+    // 메인 루프 실행
+    Application::MainEntry::Run();
+
+    // 애플리케이션 종료 및 정리
+    Application::MainEntry::UnInitialize();
+
+    return 0;
+}
+
+```
+
+## virtual function
 
 ### virtual void OnStartupComplete()
 
 애플리케이션의 Initialize 끝난 후 호출되는 함수입니다.
 
 엔진의 준비가 끝난 뒤 가장 처음으로 호출되는 가상함수입니다.
-
-```cpp
-void Application::Initialize(HINSTANCE hInstance)
-{
-    //로케일 설정
-    std::setlocale(LC_ALL, ".UTF-8");
-
-    //HINSTANCE 등록
-    _hInstance = hInstance;
-
-    //윈도우 생성
-    CreateWindowClient();
-
-    //모듈 초기화
-    InitModules();
-
-    //기본 메시지 핸들러 등록
-    MessageHandler handle(AppMessageHandler, 0);
-    AddMessageHandler(handle);
-
-    //게임 모드 체크
-    if constexpr (false == Application::IsEditor())
-    {
-        UmFileSystem.LoadGameDirectory();
-    }
-
-    //초기화 완료
-    OnStartupComplete();
-}
-```
 
 ### virtual void OnShutdownComplete()
 
@@ -60,81 +82,7 @@ void Application::Initialize(HINSTANCE hInstance)
 
 클라이언트 최종 종료 직전에 호출되는 가상함수입니다.
 
-```cpp
-void Application::UnInitialize()
-{
-    //모듈 해제
-    UnInitModules();
-
-    //해제 완료
-    OnShutdownComplete();
-}
-```
-
-# public
-
-## struct MainEntry
-
-윈도우 진입점에서 Application을 실행하기 위한 MainEntry용 static 함수용 구조체 입니다.
-
-윈도우 진입점 외에서는 사용하지 않습니다.
-
-```cpp
-int APIENTRY wWinMain(
-    _In_ HINSTANCE hInstance,
-    _In_opt_ HINSTANCE hPrevInstance,
-    _In_ LPWSTR lpCmdLine,
-    _In_ int nCmdShow
-)
-{
-    UNREFERENCED_PARAMETER(hPrevInstance);
-    UNREFERENCED_PARAMETER(lpCmdLine);
-
-    GameApplication app;
-    Application::MainEntry::Initialize(hInstance); //Application을 초기화합니다
-    Application::MainEntry::Run();                 //Application루프를 실행합니다.
-    Application::MainEntry::UnInitialize();        //Application을 종료합니다.
-    return 0;
-}
-```
-
-## void Quit()
-
-에플리케이션 루프를 종료합니다. 
-
-WM_DESTROY 메시지가 요청되어도 이 함수가 호출됩니다.
-
-## bool IsQuit() const
-
-앱 종료 여부를 반환합니다. 
-
-컴포넌트에서는 OnApplicationQuit 함수를 호출하기 때문에 사용할 필요 없습니다.
-
-주로 모듈들이 필요하면 종료 여부를 확인 할 수 있습니다.
-
-## static constexpr bool IsEditor()
-
-에디터 빌드 여부를 반환해줍니다.
-
-## HINSTANCE GetHInstance() const
-
-현재 실행중인 클라이언트의 HINSTANCE를 반환합니다.
-
-## HWND GetHwnd() const
-
-현재 실행중인 클라이언트의 HWND를 반환합니다.
-
-## void AddMessageHandler(const MessageHandler& handle)
-
-메시지 핸들러를 등록합니다. Application에서 PeekMessage시 핸들러들에게메시지를 전달해줍니다.
-
-메시지 처리가 필요한 모듈들을 위한 함수입니다.
-
-## const SIZE& GetClientSize()
-
-클라이언트 실제 영역을 반환합니다.
-
-# 초기화
+## 초기화
 
 엔진을 사용할 클라이언트 프로젝트에서 Application 클래스를 상속받아 클라이언트용 Application 클래스를 만들어야합니다.
 
@@ -162,8 +110,8 @@ protected:
 
 GameApplication::GameApplication()
 {
-    _winClassStyle = CS_HREDRAW | CS_VREDRAW; //윈도우 클래스 스타일
-    _winClassName = = L"MyApplicationClass";  //윈도우 클래스 구조체 이름
+		_winClassStyle = CS_HREDRAW | CS_VREDRAW; //윈도우 클래스 스타일
+		_winClassName = = L"MyApplicationClass";  //윈도우 클래스 구조체 이름
 		
     _windowStyleEX = WS_POPUP;                //윈도우 클라이언트 스타일
     _clientSize = { 1920, 1080 };             //윈도우 클라이언트 실제 영역
@@ -276,42 +224,219 @@ LRESULT CALLBACK Application::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM
 }
 ```
 
-# 루프
+---
+
+# 2. 내부 구현 설명
+
+## 루프
 
 기본 에플리케이션 루프는 다음과 같습니다.
 
 ![](https://raw.githubusercontent.com/Scarecrow37/VanishingGround/refs/heads/main/Diagram/GameEngineFlowChart.drawio.svg)
 
-## PeekMessage
+## 주요 멤버 변수
 
-한 프레임 사이클 안에 발생한 모든 메시지들을 전부 처리 한 뒤 게임 사이클을 실행하도록 하여 메시지 반응이 바로 이루어지도록 합니다.
+- `static Application* App`: 싱글턴 인스턴스를 가리키는 정적 포인터.
+- `bool _isQuit`: 메인 루프의 종료 여부를 제어하는 플래그.
+- `HWND _hWnd`: 메인 윈도우의 핸들.
+- `HINSTANCE _hInstance`: 애플리케이션의 인스턴스 핸들.
+- `MSG _msg`: Windows 메시지를 저장하는 구조체.
+- `vector<unique_ptr<IAppModule>> _appModuleList`: `AddModule`을 통해 등록된 모든 애플리케이션 모듈들을 소유하고 관리하는 벡터.
+- `vector<MessageHandler> _messageHandleList`: 등록된 메시지 핸들러 목록.
+- `LPCWSTR _winClassName`, `_windowName` 등: 윈도우 생성에 사용되는 속성들. `Initialize` 전에 자식 클래스에서 커스터마이징할 수 있습니다.
 
-## TimeSystem Update
+## 메서드 구현 상세
 
-델타 타임을 갱신합니다.
+- **`WndProc`**
+    - Windows 메시지를 처리하는 정적 콜백 함수입니다.
+    
+    ```cpp
+    LRESULT CALLBACK Application::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+    {
+        // 1. ImGui가 메시지를 우선 처리하도록 전달
+        if (ImGui_ImplWin32_WndProcHandler(hwnd, msg, wParam, lParam))
+            return true;
+    
+        // 2. Application에 등록된 커스텀 핸들러들에게 메시지 전달
+        if (App)
+        {
+            for (auto& handle : App->_messageHandleList)
+            {
+                if (handle._handle(hwnd, msg, wParam, lParam))
+                {
+                    return true; // 핸들러가 메시지를 처리했으면 true 반환
+                }
+            }
+        }
+    
+        // 3. 기본적인 메시지 처리 (예: 창 종료)
+        switch (msg)
+        {
+        case WM_DESTROY:
+            PostQuitMessage(0); // WM_QUIT 메시지를 보내 메인 루프 종료 유도
+            return true;
+        }
+    
+        // 4. 위에서 처리되지 않은 메시지는 기본 핸들러로 전달
+        return DefWindowProc(hwnd, msg, wParam, lParam);
+    }
+    
+    ```
+    
+- **`Application` (생성자)**
+    - 싱글턴 인스턴스를 설정하고 필수 모듈들을 등록합니다.
+    
+    ```cpp
+    Application::Application()
+    {
+        // Application은 하나만 존재해야 함 (싱글턴)
+        if (App)
+        {
+            assert(!"Application은 하나만 존재 가능합니다.");
+            _isQuit = true;
+            return;
+        }
+        App = this;
+    
+        // 엔진 작동에 필수적인 모듈들을 등록
+        AddModule<EngineCoresModule>();
+        _imguiDX12Module = AddModule<ImGuiDX12Module>();
+        _filesystemModule = AddModule<FileSystemModule>();
+        _audioModule      = AddModule<AudioModule>();
+        AddModule<GraphicsModule>();
+    }
+    
+    ```
+    
+- **`Initialize`**
+    - 윈도우 생성, COM 초기화, 모듈 초기화 등 애플리케이션 시작에 필요한 작업을 수행합니다.
+    
+    ```cpp
+    void Application::Initialize(HINSTANCE hInstance)
+    {
+        // 로케일 설정
+        std::setlocale(LC_ALL, ".UTF-8");
+    
+        // 인스턴스 핸들 저장
+        _hInstance = hInstance;
+    
+        // 윈도우 생성
+        CreateWindowClient();
+    
+        // COM 라이브러리 초기화
+        HRESULT hr = CoInitializeEx(NULL, COINIT_MULTITHREADED);
+        if (FAILED(hr))
+        {
+            __debugbreak();
+        }
+    
+        // 등록된 모든 모듈 초기화
+        InitModules();
+    
+        // 기본 메시지 핸들러 등록 (WM_SIZE 등 처리)
+        MessageHandler handle(AppMessageHandler, 0);
+        AddMessageHandler(handle);
+    
+        // 게임 모드일 경우 게임 데이터 로드
+        if constexpr (false == Application::IsEditor())
+        {
+            UmFileSystem.LoadGameDirectory();
+        }
+    
+        // 팩토리 초기화
+        UmFactoryRegister.InvokeRegister();
+    
+        // 자식 클래스에서 추가 초기화할 수 있도록 가상 함수 호출
+        OnStartupComplete();
+    }
+    
+    ```
+    
+- **`Run`**
+    - 애플리케이션의 메인 루프를 실행하며, 메시지 처리와 게임/엔진 업데이트 및 렌더링을 반복합니다.
+    
+    ```cpp
+    void Application::Run()
+    {
+        // _isQuit 플래그가 true가 될 때까지 계속 반복
+        while (!_isQuit)
+        {
+            // 처리할 Windows 메시지가 있는지 확인
+            if (PeekMessage(&_msg, NULL, 0, 0, PM_REMOVE))
+            {
+                // WM_QUIT 메시지인 경우, 루프를 안전하게 종료
+                if (_msg.message == WM_QUIT)
+                {
+                    Quit();
+                    break;
+                }
+                // 메시지를 변환하고 WndProc에서 처리하도록 전달
+                TranslateMessage(&_msg);
+                DispatchMessage(&_msg);
+            }
+            else
+            {
+                // 처리할 메시지가 없으면 엔진의 한 프레임을 실행
+                // 1. 시간 업데이트 (DeltaTime 계산)
+                ETimeSystem::Engine::TimeSystemUpdate();
+                float deltaTime = engineCore->Time.DeltaTime();
+    
+                // 2. ImGui 새 프레임 시작
+                _imguiDX12Module->ImguiBegin();
+    
+                // 3. 에디터 관련 업데이트 (에디터 모드일 경우)
+                if constexpr (true == Application::IsEditor())
+                {
+                    _filesystemModule->Update();
+                    Global::editorModule->Update();
+                }
+    
+                // 4. 각종 업데이트 및 렌더링 순차 호출
+                Global::engineCore->Graphics.UpdateAnimation(deltaTime);
+                ESceneManager::Engine::SceneUpdate();
+                Global::engineCore->Graphics.Update(deltaTime);
+                Global::engineCore->Graphics.Render();
+                _imguiDX12Module->ImguiEnd();
+    
+                // 5. 씬 최종 업데이트
+                ESceneManager::Engine::SceneFinalUpdate();
+    
+                // 6. 최종 결과물을 화면에 표시 (버퍼 플립)
+                Global::engineCore->Graphics.Flip();
+            }
+        }
+    }
+    
+    ```
+    
+- **`UnInitialize`**
+    - 애플리케이션 종료 시 호출되어 모든 리소스를 정리합니다.
+    
+    ```cpp
+    void Application::UnInitialize()
+    {
+        // 등록된 모듈들을 등록의 역순으로 정리
+        UnInitModules();
+    
+        // COM 라이브러리 해제
+        CoUninitialize();
+    
+        // 자식 클래스에서 추가 정리할 수 있도록 가상 함수 호출
+        OnShutdownComplete();
+    }
+    
+    ```
+    
 
-QueryPerformanceCounter() 함수를 이용해 정확한 Tick 타임을 측정합니다.
+# 3. 편집 기록
 
-## EditorModule Update
+## 25-05-25
 
-에디터 루프를 실행합니다.
+- 편집 기록 추가
+- 가상 함수 설명 추가
+- public 함수 및 MainEntry 구조체 설명 추가
+- 초기화 파트에 상속 설명 및 생성자 예제 추가
 
-컴파일 타임 조건문 if constexpr을 활용해 해당 코드는 에디터 빌드에서만 작동되도록 처리했습니다.
+## 25-08-11
 
-## Animation Update
-
-Renderer의 애니메이션 업데이트를 실행합니다.
-
-게임 씬 Life Cycle 이전에 반드시 호출되어야 애니메이션 값이 적용된 행렬을 추가로 변환 할 수 있습니다.
-
-## SceneManager Update
-
-게임 씬 루프를 실행합니다.
-
-오브젝트, 컴포넌트들의 Life Cycle이 실행됩니다.
-
-## Rendering
-
-화면에 그려질 객체들을 업데이트 및 Draw 합니다.
-
-실질적인 DX12 렌더링 파이프라인이 실행됩니다.
+- 문서 가독성 개선 및 내부 구현 설명 추가
