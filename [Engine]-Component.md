@@ -141,12 +141,12 @@ void PlayerController::Update()
 
 # 수정 내역
 
-## 25-05-28
+### 25-05-28
 
 - 문서 추가
 - Life caycle virtual function 추가
 - public 추가
 
-## 25-08-11
+### 25-08-11
 
 - 문서 가독성 개선
