@@ -3,7 +3,7 @@
 
 # Application
 
-분류: ApplicationCore
+분류: ApplicationCore  
 최종 편집 일시: 2025년 8월 11일 오후 3:35
 
 # 1. API 설명 (사용법)
