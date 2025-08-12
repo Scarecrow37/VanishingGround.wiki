@@ -4,121 +4,136 @@
 # TimeSystem
 
 분류: EngineCore  
-최종 편집 일시: 2025년 5월 31일 오전 4:42
+최종 편집 일시: 2025년 8월 12일 오후 12:13
 
-# TimeSystem
+# 1. 개요
 
-게임 루프에서의 DeltaTime과 같은 시간 처리를 위한 시스템 클래스입니다.
+`ETimeSystem`은 게임 엔진의 모든 시간 관련 로직을 처리하는 핵심 시스템입니다. 프레임 속도에 관계없이 일관된 게임 환경을 제공하기 위해 다음과 같은 기능을 담당합니다.
 
-윈도우의 QueryPerformanceCounter() 함수를 이용해 정밀한 델타타임 계산을 합니다.
+- **시간 측정**: `QueryPerformanceCounter`를 이용한 고정밀 시간 측정을 기반으로, 프레임 간의 시간 간격(`DeltaTime`)과 게임 시작 후 누적된 시간을 계산합니다.
+- **프레임 관리**: 가변적인 `Update`와 고정된 주기의 `FixedUpdate`를 모두 지원하여, 로직 업데이트와 물리 계산을 분리할 수 있도록 합니다.
+- **시간 제어**: `TimeScale`을 통해 게임의 시간을 느리게 하거나 빠르게 하는 효과를 쉽게 구현할 수 있습니다.
+- **지연 호출**: `Invoke` 함수를 통해 특정 시간 후에 원하는 함수를 안전하게 호출하는 기능을 제공합니다.
 
-# public
+# 2. 아키텍처 및 주요 개념
 
-## Engine::TimeSystemUpdate()
+## 고정밀 타이머
 
-- **접근**: `Engine` 구조체 내부 정적 함수
-- **설명**: 엔진 내부에서 매 프레임 호출해야 하는 함수입니다. 내부 시간 값을 갱신합니다.
+`ETimeSystem`은 Windows의 고정밀 타이머 API인 `QueryPerformanceCounter`와 `QueryPerformanceFrequency`를 사용하여 시간을 측정합니다. 이를 통해 마이크로초 단위의 정밀한 시간 간격을 얻을 수 있어, 부드럽고 일관된 시간 계산이 가능합니다.
 
----
+## DeltaTime과 TimeScale
 
-## Engine::TimeSystemFixedUpdate()
+- **`DeltaTime`**: 이전 프레임과 현재 프레임 사이의 경과 시간(초 단위)입니다. 모든 움직임이나 시간에 따라 변하는 로직에 `DeltaTime`을 곱해주면, 컴퓨터의 성능(프레임 속도)에 관계없이 항상 일정한 속도로 동작하게 됩니다.
+- **`TimeScale`**: `DeltaTime`에 곱해지는 배율 값입니다. 기본값은 `1.0`이며, 이 값을 `0.5`로 줄이면 게임이 절반 속도로 느려지고, `2.0`으로 늘리면 2배속으로 빨라집니다. 슬로우 모션과 같은 연출에 사용됩니다. `UnscaledDeltaTime`을 통해 `TimeScale`의 영향을 받지 않는 순수한 프레임 시간을 얻을 수도 있습니다.
 
-- **접근**: `Engine` 구조체 내부 정적 함수
-- **반환**: `true`일 경우 Fixed Update를 실행해야 함
-- **설명**: 고정 시간 간격 업데이트가 필요한지 여부를 판별합니다.
+## 고정 시간 주기 (Fixed Time Step)
 
----
+물리 계산과 같이 일정한 시간 간격으로 실행되어야 하는 로직을 위해 `FixedUpdate` 개념을 지원합니다.
 
-## TimeScale
+- `FixedTimeStep` (기본값 0.02초)마다 `TimeSystemFixedUpdate()`가 `true`를 반환합니다.
+- 게임 루프는 이 반환 값을 확인하여 `FixedUpdate` 관련 로직을 호출합니다.
+- 프레임 속도가 낮아 `DeltaTime`이 길어지면, 한 프레임에 `FixedUpdate`가 여러 번 호출될 수 있어 물리 시뮬레이션의 일관성을 유지합니다.
 
-- **형태**: `double`
-- **구분**: public 멤버 변수
-- **설명**: 시간의 흐름 속도를 제어합니다. 1.0은 정상 속도이며, 이를 조절하여 게임의 시간 흐름을 빠르게 혹은 느리게 만들 수 있습니다.
+## 지연 함수 호출 (Invoke)
 
----
+`Invoke` 함수는 'N초 후에 특정 함수를 실행'하는 기능을 제공합니다.
 
-## FixedTimeStep
+- **`Invoke(ITimeInvoker* object, ...)`**: `ITimeInvoker`를 상속받는 객체(주로 `Component`나 `GameObject`)의 `weak_ptr`을 함께 등록하여, 함수가 호출되기 전에 객체가 파괴되었는지 안전하게 확인합니다.
+- **`Invoke(float delay, ...)`**: 유효성 검사 없이 함수만 등록합니다. 전역 함수나 댕글링 포인터 위험이 없는 경우에 사용됩니다.
 
-- **형태**: `double`
-- **구분**: public 멤버 변수
-- **설명**: Fixed Update가 호출되는 주기 시간입니다. 기본값은 0.02초로, 초당 50회 호출됩니다.
+# 3. 주요 API 및 사용법
 
----
+## 정적(Static) 함수 (Engine 네임스페이스)
 
-## MaximumDeltaTime
+- **`void TimeSystemUpdate()`**: 매 프레임 호출되어야 하는 메인 업데이트 함수입니다. `DeltaTime` 등 모든 시간 값을 갱신합니다.
+- **`bool TimeSystemFixedUpdate()`**: `FixedUpdate`를 실행할 시간인지 확인합니다. `true`를 반환하면 `FixedUpdate` 로직을 실행해야 합니다.
+- **`void CleanUpInvokeFuntions()`**: `Invoke`로 등록된 모든 지연 함수 호출 대기열을 비웁니다. (주로 씬 전환 시 사용)
 
-- **형태**: `double`
-- **구분**: public 멤버 변수
-- **설명**: DeltaTime의 최대값을 제한합니다. 이 값은 반드시 `FixedTimeStep` 이상이어야 하며, 기본값은 0.333333입니다.
+## 멤버 함수 및 프로퍼티
 
----
+### 시간 제어 프로퍼티
 
-## DeltaTime()
+- **`double TimeScale`**: 시간 흐름의 배율을 제어합니다. (기본값: 1.0)
+- **`double FixedTimeStep`**: `FixedUpdate`가 호출되는 시간 간격(초)을 제어합니다. (기본값: 0.02)
+- **`double MaximumDeltaTime`**: `DeltaTime`이 가질 수 있는 최댓값입니다. 프레임이 급격히 떨어졌을 때 오브젝트가 순간이동하는 현상을 방지합니다. (기본값: 0.333)
 
-- **반환형**: `float`
-- **구분**: Getter Only
-- **설명**: TimeScale이 적용된 프레임 간의 시간입니다. 단위는 초입니다.
+### 시간 정보 조회
 
----
+- **`float DeltaTime() const`**: `TimeScale`이 적용된 프레임 간 경과 시간입니다.
+- **`float UnscaledDeltaTime() const`**: `TimeScale`이 적용되지 않은 순수한 프레임 간 경과 시간입니다.
+- **`float FixedDeltaTime() const`**: `FixedUpdate`의 실제 경과 시간입니다.
+- **`float Time() const`**: 게임 시작 후 `TimeScale`의 영향을 받아 계산된 총 경과 시간입니다.
+- **`float RealtimeSinceStartup() const`**: 게임 시작 후 `TimeScale`의 영향 없이 순수하게 흐른 실제 총 경과 시간입니다.
+- **`unsigned long long FrameCount() const`**: 게임 시작 후 누적된 총 프레임 수입니다.
 
-## UnscaledDeltaTime()
+### 지연 호출
 
-- **반환형**: `float`
-- **구분**: Getter Only
-- **설명**: TimeScale 영향을 받지 않는 실제 경과 시간입니다. 단위는 초입니다.
+- **`void Invoke(ITimeInvoker* object, float delay, const std::function<void()>& func)`**: `object`의 유효성을 검사하는 안전한 지연 호출을 등록합니다.
+- **`void Invoke(float delay, const std::function<void()>& func)`**: 유효성 검사 없는 지연 호출을 등록합니다.
 
----
+## 사용 예시
 
-## FixedDeltaTime()
+```cpp
+// PlayerController.cpp의 Update 함수
+void PlayerController::Update()
+{
+    // 1. DeltaTime을 이용한 프레임 독립적인 이동
+    float moveSpeed = 5.0f;
+    Vector3 currentPos = transform.GetLocalPosition();
+    currentPos.x += moveSpeed * UmTime.DeltaTime(); // UmTime 매크로로 전역 접근
+    transform.SetLocalPosition(currentPos);
 
-- **반환형**: `float`
-- **구분**: Getter Only
-- **설명**: FixedUpdate 루프에서 사용되는 고정된 시간 간격입니다.
+    // 2. 3초 뒤에 폭발 효과 실행 (안전한 방식)
+    if (IsDead())
+    {
+        // this는 ITimeInvoker를 상속받는 Component
+        UmTime.Invoke(this, 3.0f, [this]() {
+            this->Explode();
+        });
+    }
+}
 
----
+```
 
-## FixedUnscaledDeltaTime()
+# 4. 내부 구현 상세
 
-- **반환형**: `float`
-- **구분**: Getter Only
-- **설명**: TimeScale 영향을 받지 않는 고정된 시간 간격입니다.
+## 시간 갱신 (`TimeSystemUpdate`)
 
----
+`QueryPerformanceCounter`를 이용해 현재 시간과 이전 프레임의 시간을 비교하여 시간 차이(`tickTime`)를 계산하고, 이를 기반으로 각종 시간 변수들을 업데이트합니다.
 
-## FrameCount()
+```cpp
+void ETimeSystem::TimeSystemUpdate()
+{
+    // 1. 프레임 카운트 증가
+    ++_frameCount;
 
-- **반환형**: `unsigned long long`
-- **구분**: Getter Only
-- **설명**: 게임이 시작된 이후 누적된 총 프레임 수입니다.
+    // 2. 현재 시간과 이전 시간의 차이를 고정밀 카운터로 측정
+    _previousTime = _currentTime;
+    QueryPerformanceCounter(&_currentTime);
+    LONGLONG tickTime = _currentTime.QuadPart - _previousTime.QuadPart;
 
----
+    // 3. 누적 시간 업데이트
+    _realtimeSinceStartup += tickTime; // 실제 누적 시간
+    _time += tickTime * (LONGLONG)TimeScale; // TimeScale이 적용된 누적 시간
 
-## RealtimeSinceStartup()
+    // 4. DeltaTime 계산 (카운터 값을 초 단위로 변환)
+    _unscaledDeltaTime = double(tickTime) / double(_frequency.QuadPart);
+    _deltaTime = (std::min)(_unscaledDeltaTime * TimeScale, MaximumDeltaTime);
 
-- **반환형**: `float`
-- **구분**: Getter Only
-- **설명**: 프로그램 시작 이후 실제로 경과한 시간(초)을 반환합니다.
+    // 5. FixedUpdate용 경과 시간 누적
+    if (FixedTimeStep > std::numeric_limits<double>::epsilon())
+    {
+        _elapsedFixedTime += _deltaTime;
+    }
 
----
+    // 6. 등록된 Invoke 함수들 업데이트
+    UpdateInvokeFunctions();
+}
+```
 
-## RealtimeSinceStartupAsDouble()
+# 편집 기록
 
-- **반환형**: `double`
-- **구분**: Getter Only
-- **설명**: 프로그램 시작 이후 실제로 경과한 시간(초)을 보다 정밀한 double 단위로 반환합니다.
+## 25-08-12
 
----
-
-## Time()
-
-- **반환형**: `float`
-- **구분**: Getter Only
-- **설명**: TimeScale이 적용된 프로그램 시작 이후의 누적 시간입니다.
-
----
-
-## TimeAsDouble()
-
-- **반환형**: `double`
-- **구분**: Getter Only
-- **설명**: TimeScale이 적용된 프로그램 시작 이후의 누적 시간을 double 정밀도로 반환합니다.
+- 문서 가독성 개선
+- 편집 기록 추가
