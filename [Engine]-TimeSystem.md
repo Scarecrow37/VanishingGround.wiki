@@ -81,7 +81,7 @@ void PlayerController::Update()
     float moveSpeed = 5.0f;
     Vector3 currentPos = transform->Position;
     currentPos.x += moveSpeed * UmTime.DeltaTime(); // UmTime 매크로로 전역 접근
-    transform.SetLocalPosition(currentPos);
+    transform->Position = currentPos;
 
     // 2. 3초 뒤에 폭발 효과 실행 (안전한 방식)
     if (IsDead())
