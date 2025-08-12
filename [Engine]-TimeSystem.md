@@ -79,7 +79,7 @@ void PlayerController::Update()
 {
     // 1. DeltaTime을 이용한 프레임 독립적인 이동
     float moveSpeed = 5.0f;
-    Vector3 currentPos = transform.GetLocalPosition();
+    Vector3 currentPos = transform->Position;
     currentPos.x += moveSpeed * UmTime.DeltaTime(); // UmTime 매크로로 전역 접근
     transform.SetLocalPosition(currentPos);
 
