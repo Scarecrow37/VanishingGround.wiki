@@ -23,6 +23,12 @@
   <ul>
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-FactoryRegister">FactoryRegister</a></li>
   </ul>
+  <ul>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-SceneManager</a>SceneManager</li>
+  </ul>
+  <ul>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-EngineCores</a>EngineCores</li>
+  </ul>
 </details>
 <details>
   <summary>Class Core</summary>
