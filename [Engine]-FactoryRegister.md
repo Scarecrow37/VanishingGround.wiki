@@ -1,3 +1,6 @@
+# Notion Page
+[FactoryRegister(Notion)](https://toothsome-diplodocus-209.notion.site/FactoryRegister-24ece05559d580b1aa6aed0c8f460bb4)
+
 # FactoryRegister
 
 분류: EngineCore  
