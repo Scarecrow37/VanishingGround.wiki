@@ -24,10 +24,10 @@
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-FactoryRegister">FactoryRegister</a></li>
   </ul>
   <ul>
-     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-SceneManager</a>SceneManager</li>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-SceneManager">SceneManager</a></li>
   </ul>
   <ul>
-     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-EngineCores</a>EngineCores</li>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-EngineCores">EngineCores</a></li>
   </ul>
 </details>
 <details>
