@@ -93,7 +93,7 @@ bool ShouldMoveCondition::Evaluate()
     MovementComponent* movementComponent = GetFSM().GetComponent<MovementComponent>();
     if(nullptr != movementComponent)
     {
-	return 0.f != movementComponent->MoveSpeed;
+        return 0.f != movementComponent->MoveSpeed;
     }
     return false;
 }
