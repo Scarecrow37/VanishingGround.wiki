@@ -53,6 +53,9 @@
   <ul>
      <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-InputReceiver">InputReceiver</a></li>
   </ul>
+  <ul>
+     <li><a href="https://github.com/Scarecrow37/VanishingGround/wiki/%5BEngine%5D-FiniteStateMachine">FiniteStateMachine</a></li>
+  </ul>
 </details>
 
 ### Graphics
