@@ -1,3 +1,7 @@
+# Preview
+![Animation_0](https://github.com/user-attachments/assets/9e1ef09e-249e-4567-9189-403da6018ce8)
+
+
 이 문서는 Editor 클래스 제작에 도움을 주기 위한 기초 가이드입니다.
 
 [Editor Tool 생성](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Tutorial/_edit#editortool%EC%83%9D%EC%84%B1)
