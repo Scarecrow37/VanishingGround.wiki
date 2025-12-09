@@ -4,7 +4,7 @@
 # Component
 
 분류: GameCore  
-최종 편집 일시: 2025년 8월 11일 오후 4:37
+최종 편집 일시: 2025년 12월 09일 오후 03:12
 
 # 1. 개요
 
@@ -52,6 +52,7 @@ dll에서도 사용하는 엔진 시스템은 `UmCore`를 통해 접근해야합
 ![](https://raw.githubusercontent.com/Scarecrow37/VanishingGround/refs/heads/main/Diagram/ComponentLifeCycleFlowchart.drawio.svg)
 
 - **`Reset()`**: 컴포넌트가 `GameObject`에 추가된 직후 1회 호출됩니다. (에디터/런타임 모두)
+- **`Added()`**: 컴포넌트가 실제로 라이프사이클에 추가되기 직전에 1회 호출됩니다. (에디터/런타임 모두)
 - **`Awake()`**: 씬이 시작될 때, `Start()`보다 먼저 호출됩니다. 오브젝트가 비활성화 상태이면 활성화될 때까지 호출이 지연됩니다.
 - **`OnEnable()`**: 컴포넌트(또는 `GameObject`)가 활성화될 때마다 호출됩니다.
 - **`Start()`**: 첫 `Update`가 호출되기 직전에 1회 호출됩니다.
@@ -150,3 +151,7 @@ void PlayerController::Update()
 ### 25-08-11
 
 - 문서 가독성 개선
+
+### 25-12-09
+
+- Added() 함수 내용 추가
