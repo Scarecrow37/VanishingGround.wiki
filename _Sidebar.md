@@ -78,9 +78,9 @@
   </ul>
 </details>
 
-- [Scene View](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Scene-View)
+[Scene View](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Scene-View)
 
-- [Hierarchy](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Hierarchy)
+[Hierarchy](https://github.com/Scarecrow37/VanishingGround/wiki/%5BEditor%5D-Hierarchy)
 
 ## [Rule](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Home)
 ### [Process](https://github.com/Scarecrow37/VanishingGround/wiki/%5BRule%5D-Process)
