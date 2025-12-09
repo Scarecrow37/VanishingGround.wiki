@@ -595,3 +595,7 @@ bool InputAuto(T& field, const InputAutoSetting& setting)
 - 편집 기록 추가
 - InputAuto 설명 추가
 - 문서 가독성 개선
+
+## 25-12-09
+
+- 내부 구현 파트 내용 정리
