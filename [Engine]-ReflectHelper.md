@@ -4,7 +4,7 @@
 # ReflectHelper
 
 분류: ClassCore  
-최종 편집 일시: 2025년 8월 12일 오전 11:50
+최종 편집 일시: 2025년 12월 9일 오후 02:54
 
 # ReflectHelper
 
@@ -474,68 +474,6 @@ C++은 기본적으로 리플렉션을 지원하지 않으므로, 매크로와 �
 - **`ImGuiDrawPropertys`**: 이 함수는 등록된 프로퍼티들을 순회하며, 각 프로퍼티의 타입에 맞는 ImGui 위젯(예: `ImGui::InputInt`, `ImGui::Checkbox`)을 자동으로 렌더링합니다.
 
 # 내부 구현 상세
-
-## 멤버 순회 (`applyReflectFields`)
-
-`rfl::fields<T>()`를 통해 클래스 `T`의 필드 정보를 담은 튜플을 가져온 뒤, `std::apply`와 템플릿 람다를 이용해 튜플의 각 원소(멤버 필드)에 대해 콜백 함수를 실행시키는 방식으로 구현됩니다.
-
-```cpp
-template <typename T, typename Func>
-void ReflectSerializer::applyReflectFields(Func&& func)
-{
-    // 1. rfl::fields를 통해 클래스의 필드 정보를 튜플로 가져온다.
-    const auto& fields = rfl::fields<T>();
-
-    // 2. std::apply를 사용해 튜플의 모든 원소에 대해 람다 함수를 실행한다.
-    std::apply(
-        [&](auto&&... _field)
-        {
-            // 3. C++17 Fold Expression을 사용해 각 필드에 대해 작업을 반복한다.
-            (
-                [&](auto&& _f)
-                {
-                    // 4. 필드의 이름(c_str)과 데이터 포인터(void*)를 콜백 함수에 전달한다.
-                    func(_f.name().c_str(), &(_f.get(*static_cast<T*>(this))));
-                }(_field),
-                ...);
-        },
-        fields);
-}
-
-```
-
-## JSON 직렬화 (`SerializedReflectFields`)
-
-`applyReflectFields`로 멤버를 순회하며 `yyjson` API를 통해 직접 JSON 객체를 만듭니다. 이는 `rfl`의 기본 `to_json`보다 더 빠르고 유연한 제어를 가능하게 합니다.
-
-```cpp
-std::string ReflectSerializer::SerializedReflectFields()
-{
-    // 1. yyjson 뮤터블 도큐먼트와 루트 객체 생성
-    yyjson_mut_doc* doc = yyjson_mut_doc_new(NULL);
-    yyjson_mut_val* root = yyjson_mut_obj(doc);
-    yyjson_mut_doc_set_root(doc, root);
-
-    // 2. applyReflectFields로 모든 멤버를 순회
-    applyReflectFields(
-        [&]<typename T>(const char* _name, T* _val)
-        {
-            // 3. 각 멤버의 타입에 맞는 yyjson_mut_val을 생성
-            yyjson_mut_val* json_val = ReflectHelper::json::WriteObject(doc, *_val);
-            // 4. 생성된 값을 루트 객체에 (key, value) 형태로 추가
-            yyjson_mut_obj_add_val(doc, root, _name, json_val);
-        });
-
-    // 5. 완성된 JSON 객체를 문자열로 변환하여 반환
-    char* json = yyjson_mut_write(doc, 0, NULL);
-    std::string str = json;
-    free(json);
-    yyjson_mut_doc_free(doc);
-    return str;
-}
-
-```
-
 # Input Auto
 
 `InputAuto.h`는 `ReflectHelper` 시스템의 핵심 구현부 중 하나로, 리플렉션으로 등록된 멤버 변수 및 프로퍼티를 ImGui 에디터 창에 자동으로 그려주는 역할을 합니다.
