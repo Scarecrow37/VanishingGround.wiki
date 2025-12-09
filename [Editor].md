@@ -1,4 +1,5 @@
-[[Notion Link]](https://absorbing-sole-136.notion.site/Editor-06f383a5a12740758ef1f846d234eb2c)
+
+![Animation_0](https://github.com/user-attachments/assets/04d895b3-505d-4a81-99f9-60896ca824d2)
 
 ## 설명
 
