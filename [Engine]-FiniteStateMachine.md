@@ -205,7 +205,7 @@ void PlayerController::Awake()
         
         ```
         
-- **직렬화**: `ReflectFields` 및 관련 이벤트 함수를 통해 FSM의 상태, 조건, 전이 정보들이 씬 파일(.umap)에 저장되거나 로드될 수 있습니다. 이를 통해 에디터에서 설정한 FSM 구성을 런타임에 그대로 사용할 수 있습니다.
+- **직렬화**: `ReflectFields` 및 관련 이벤트 함수를 통해 FSM의 상태, 조건, 전이 정보들이 씬 파일에 저장되거나 로드될 수 있습니다. 이를 통해 에디터에서 설정한 FSM 구성을 런타임에 그대로 사용할 수 있습니다.
     
     ```cpp
     // FiniteStateMachine::SerializedReflectEvent()
